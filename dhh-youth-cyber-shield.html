@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Human Firewall Initiative | DHH Youth Cyber Shield</title>
+  <style>
+    :root {
+      --bg-dark: #090e1a;
+      --bg-card: #111827;
+      --bg-panel: #1e293b;
+      --border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --teal: #14b8a6;
+      --blue: #3b82f6;
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.14);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+    }
+
+    header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill-zero {
+      background: rgba(20, 184, 166, 0.15);
+      border: 1px solid var(--teal);
+      color: #5eead4;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .stat-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+
+    .stat-box strong {
+      color: var(--teal);
+      font-size: 0.96rem;
+    }
+
+    .workflow-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .step-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .step-chip.active {
+      border-color: var(--teal);
+      color: var(--text-main);
+      background: rgba(20, 184, 166, 0.08);
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg-panel);
+      color: var(--teal);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .workflow-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      background: var(--bg-panel);
+      color: var(--teal);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .phone-frame {
+      background: #060a12;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .app-badge {
+      background: var(--bg-panel);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .handle-badge {
+      font-family: monospace;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.12);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .visual-alert-banner {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      color: #fde68a;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .msg-content {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #f1f5f9;
+    }
+
+    .payload-box {
+      display: block;
+      margin-top: 10px;
+      background: var(--bg-panel);
+      border: 1px dashed var(--blue);
+      color: #93c5fd;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      word-break: break-all;
+    }
+
+    .radar-list {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .radar-item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-left: 4px solid transparent;
+    }
+
+    .r-red { background: var(--red-bg); border-left-color: var(--red); color: #fecaca; }
+    .r-amber { background: var(--amber-bg); border-left-color: var(--amber); color: #fde68a; }
+    .r-purple { background: var(--purple-bg); border-left-color: var(--purple); color: #e9d5ff; }
+    .r-green { background: var(--green-bg); border-left-color: var(--green); color: #bbf7d0; }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .btn-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    button.ctrl-btn {
+      padding: 13px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button.ctrl-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    button.ctrl-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-block { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn-scan { background: var(--bg-panel); color: #93c5fd; border-color: var(--blue); }
+    .btn-trust { background: var(--green); color: #052e16; border-color: var(--green); }
+
+    .isl-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .isl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+    }
+
+    .isl-tag {
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .isl-stage {
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .isl-icons {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .isl-gloss {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .isl-guide {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .feedback-panel {
+      display: none;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .feedback-panel.show {
+      display: block;
+    }
+
+    .fb-ok { background: rgba(34, 197, 94, 0.12); border-color: var(--green); }
+    .fb-bad { background: rgba(239, 68, 68, 0.12); border-color: var(--red); }
+
+    .fb-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .fb-body {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .psych-note {
+      background: rgba(20, 184, 166, 0.12);
+      border-left: 3px solid var(--teal);
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: #99f6e4;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .btn-next {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .taxonomy-legend {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .cert-screen {
+      display: none;
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .cert-input-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 16px 0 22px;
+    }
+
+    .cert-input {
+      background: var(--bg-panel);
+      border: 1px solid var(--teal);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      min-width: 240px;
+    }
+
+    .certificate-box {
+      max-width: 680px;
+      margin: 0 auto 20px;
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      border: 2px solid var(--teal);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .cert-header {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: var(--teal);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .cert-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .cert-recipient {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #5eead4;
+      border-bottom: 1px dashed var(--border);
+      display: inline-block;
+      padding: 4px 24px;
+      margin: 10px 0 14px;
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-box">🛡️</div>
+        <div>
+          <h1>THE HUMAN FIREWALL INITIATIVE</h1>
+          <p>DHH Youth Cyber Shield • Visual-First Resilience for Deaf &amp; Hard-of-Hearing Youth</p>
+        </div>
+      </div>
+      <div class="hud">
+        <span class="pill-zero">👁️ 100% Visual • Zero Audio Dependency</span>
+        <div class="stat-box">Scenario: <strong id="hud-step">1 / 6</strong></div>
+        <div class="stat-box">Score: <strong id="hud-score">0 pts</strong></div>
+        <div class="stat-box">Shield: <strong id="hud-shield">ACTIVE</strong></div>
+      </div>
+    </header>
+
+    <div class="workflow-bar">
+      <div id="wf-1" class="step-chip active"><span class="step-num">1</span> Inspect Visual Screen</div>
+      <div id="wf-2" class="step-chip"><span class="step-num">2</span> Scan Color &amp; ISL Cues</div>
+      <div id="wf-3" class="step-chip"><span class="step-num">3</span> Execute Defense Action</div>
+    </div>
+
+    <div id="workspace" class="grid">
+      <div class="card">
+        <span id="sc-cat" class="cat-tag">SCENARIO 1</span>
+        <h2 id="sc-title" class="title">Loading...</h2>
+        <p class="subtitle">Read the visual screen cues below. Use <strong>Scan Visual Radar</strong> if you want to highlight hidden traps first.</p>
+
+        <div class="phone-frame">
+          <div class="phone-top">
+            <span id="sc-app" class="app-badge">📱 Instagram DM</span>
+            <span id="sc-sender" class="handle-badge">@handle</span>
+          </div>
+          <div id="sc-alert" class="visual-alert-banner">⚠️ Visual Alert</div>
+          <div id="sc-body" class="msg-content"></div>
+        </div>
+
+        <div id="radar-list" class="radar-list"></div>
+
+        <div class="btn-row">
+          <button id="btn-block" class="ctrl-btn btn-block" onclick="decide(true)">🚨 BLOCK &amp; REPORT</button>
+          <button id="btn-scan" class="ctrl-btn btn-scan" onclick="scanRadar()">🔍 SCAN VISUAL RADAR</button>
+          <button id="btn-trust" class="ctrl-btn btn-trust" onclick="decide(false)">✅ SAFE TO PROCEED</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="isl-panel">
+          <div class="isl-top">
+            <strong>ISL Visual Concept Signifier</strong>
+            <span class="isl-tag">ISL + COLOR TAXONOMY</span>
+          </div>
+          <div class="isl-stage">
+            <span id="isl-icons" class="isl-icons">✋⚠️🔗</span>
+            <div id="isl-gloss" class="isl-gloss">ISL GLOSS</div>
+            <p id="isl-guide" class="isl-guide"></p>
+          </div>
+        </div>
+
+        <div id="feedback-panel" class="feedback-panel">
+          <div id="fb-title" class="fb-title"></div>
+          <p id="fb-body" class="fb-body"></p>
+          <div id="psych-note" class="psych-note"></div>
+          <button id="btn-next" class="btn-next" onclick="nextScenario()">Next Youth Scenario ➔</button>
+        </div>
+
+        <div class="taxonomy-legend">
+          <strong>4-Color Visual Threat Taxonomy:</strong>
+          <div class="legend-grid">
+            <span><i class="dot" style="background: var(--red);"></i>Unverified Identity</span>
+            <span><i class="dot" style="background: var(--amber);"></i>Fear / Shame Pressure</span>
+            <span><i class="dot" style="background: var(--purple);"></i>Malicious Link / APK</span>
+            <span><i class="dot" style="background: var(--green);"></i>Verified Official Portal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cert-screen" class="card cert-screen">
+      <span class="cat-tag">SIMULATION COMPLETED</span>
+      <h2 style="font-size: 1.6rem; margin-bottom: 6px;">DHH Youth Cyber Shield Achieved!</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Enter your name below to personalize your visual certificate.</p>
+
+      <div class="cert-input-row">
+        <input id="student-name" class="cert-input" type="text" placeholder="Type Student Name..." oninput="updateCertName()" />
+      </div>
+
+      <div class="certificate-box">
+        <div class="cert-header">THE HUMAN FIREWALL INITIATIVE • DEAF &amp; HARD-OF-HEARING ACCESSIBLE</div>
+        <div class="cert-title">DHH YOUTH CYBER DEFENDER CERTIFICATE</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">This certifies that</p>
+        <div id="cert-display-name" class="cert-recipient">DHH Youth Cyber Defender</div>
+        <p style="font-size: 0.88rem; color: #e2e8f0; max-width: 520px; margin: 0 auto;">
+          has successfully completed the <strong>100% Visual-First Cyber Resilience Simulator</strong> for Deaf and Hard-of-Hearing (DHH) Youth, demonstrating mastery in spotting AI Deepfakes, Phishing, Gaming Malware, and Online Extortion.
+        </p>
+        <div style="margin-top: 14px; font-weight: 800; color: var(--teal);" id="cert-score-line">Final Score: 1200 / 1200 pts</div>
+        <div class="cert-footer">
+          <div>
+            <strong>K. Neha Rani</strong><br />
+            Founder, The Human Firewall Initiative
+          </div>
+          <div style="text-align: right;">
+            <strong>Zero-Audio ISL Visual Curriculum</strong><br />
+            RPwD Act 2016 &amp; UN CRPD Article 21 Aligned
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-next" style="max-width: 260px; margin: 0 auto;" onclick="restartSim()">↻ Restart Simulator</button>
+    </div>
+
+    <footer>
+      The Human Firewall Initiative • Founded by K. Neha Rani • Visual-First Cyber Resilience for Deaf &amp; Hard-of-Hearing (DHH) Communities
+    </footer>
+  </div>
+
+  <script>
+    const scenarios = [
+      {
+        cat: "SCENARIO 1 • INSTAGRAM / SOCIAL MEDIA HIJACK",
+        title: "Fake Copyright Strike & Blue Badge Trap",
+        app: "📱 Instagram Direct Message",
+        sender: "@insta.copyright.helpcenter99",
+        alert: "RED BANNER: 'Your account will be deleted in 12 hours!'",
+        body: "Copyright Violation Detected on your latest Reel. Submit an appeal immediately using our verification form to keep your account active:",
+        payload: "http://instagram-badge-appeal-verify.net/login",
+        isThreat: true,
+        islIcons: "✋📱🔗",
+        islGloss: "ISL GLOSS: STOP • FAKE PROFILE • DO NOT LOGIN",
+        islGuide: "Open palm STOP + Pointing to fake handle. Instagram NEVER sends copyright warnings via Direct Messages.",
+        cues: [
+          { cls: "r-red", icon: "🚨", text: "FAKE HANDLE: Official Instagram alerts appear inside Settings > Account Status, never from random DMs." },
+          { cls: "r-amber", icon: "⏳", text: "PANIC TIMER: 'Deleted in 12 hours' forces youth to enter their password quickly without checking." },
+          { cls: "r-purple", icon: "🔗", text: "CREDENTIAL HARVESTER: The link uses '.net' instead of 'instagram.com' to steal your login." }
+        ],
+        explanation: "Never type your Instagram or Snapchat password into links sent via DM. Enable Two-Factor Authentication (2FA) via an authenticator app.",
+        psych: "Psychological Safety Tip: Scammers use fear of losing followers/memories to rush your brain. Pause 10 seconds before tapping any link."
+      },
+      {
+        cat: "SCENARIO 2 • AI DEEPFAKE VIDEO CALL EXTORTION",
+        title: "Unknown Video Call + Screen Recording Blackmail",
+        app: "📹 WhatsApp / Instagram Video Call",
+        sender: "Unknown International Number (+92 / +44)",
+        alert: "VISUAL ALERT: Stranger on video call gestures abruptly and hangs up",
+        body: "2 minutes after an unknown video call, you receive an edited video/screenshot showing your face morphed onto an inappropriate clip, demanding ₹5,000 or they will send it to your followers.",
+        payload: "Chat Threat: 'Pay ₹5,000 via UPI in 15 mins or I send this to all your friends & family!'",
+        isThreat: true,
+        islIcons: "🛑📹🤝",
+        islGloss: "ISL GLOSS: BLOCK • NO MONEY • TELL TRUSTED ADULT",
+        islGuide: "Crossed arms BLOCK + Pointing to parent/teacher (SUPPORT). Paying blackmailers NEVER makes them stop.",
+        cues: [
+          { cls: "r-red", icon: "🚨", text: "AI FACE-SWAP / MORPHING: Scammers record your face for 3 seconds on a video call and use AI tools to create fake clips." },
+          { cls: "r-amber", icon: "😰", text: "SHAME & ISOLATION TRAP: Attackers rely on young people feeling too scared or embarrassed to tell parents." },
+          { cls: "r-purple", icon: "💸", text: "ENDLESS EXTORTION: If you pay once, scammers demand more money repeatedly." }
+        ],
+        explanation: "Do NOT pay a single rupee and do NOT reply. Immediately block the account, make your social profiles Private, and show the messages to a parent, school counselor, or trusted adult.",
+        psych: "Zero-Shame Rule: You did nothing wrong—AI deepfakes are a crime committed BY the scammer. Report to National Cyber Crime Portal (1930 / cybercrime.gov.in)."
+      },
+      {
+        cat: "SCENARIO 3 • GAMING MALWARE (.APK) TRAP",
+        title: "Free BGMI UC / Free Fire Diamonds Mod App",
+        app: "🎮 Telegram / YouTube Bio Link",
+        sender: "ProGamer_FreeSkins_Official",
+        alert: "VISUAL BAIT: 'Get 10,000 Free UC + Rare Skins Instantly!'",
+        body: "Download our unlocked VIP Mod App to get unlimited game currency for free. Allow 'Install from Unknown Sources' on your Android phone:",
+        payload: "File Attachment: BGMI_Unlimited_UC_Hack_v4.apk (24 MB)",
+        isThreat: true,
+        islIcons: "🎮🚫📲",
+        islGloss: "ISL GLOSS: GAME HACK • VIRUS FILE • DELETE",
+        islGuide: "Controller gesture + Crossing out phone screen (MALWARE). '.apk' files outside Play Store spy on your phone.",
+        cues: [
+          { cls: "r-purple", icon: "☣️", text: "DANGEROUS .APK FILE: Installing '.apk' files bypasses Google Play Protect and installs spyware that reads your OTPs and gallery." },
+          { cls: "r-amber", icon: "🎁", text: "TOO GOOD TO BE TRUE: Official games never give paid currency for free through third-party downloads." },
+          { cls: "r-red", icon: "🚨", text: "ACCOUNT BAN RISK: Using mod files also permanently bans your real gaming ID." }
+        ],
+        explanation: "Only download games and updates from the official Google Play Store or Apple App Store. Delete any '.apk' file immediately.",
+        psych: "Smart Gamer Rule: Free mod APKs are the #1 way student smartphones get infected with spyware."
+      },
+      {
+        cat: "SCENARIO 4 • STUDENT PART-TIME TASK / MONEY SCAM",
+        title: "Work-From-Phone 'Like Videos & Earn ₹2,000/Day'",
+        app: "💬 WhatsApp Business Message",
+        sender: "+91-88902-XXXXX (Unverified HR)",
+        alert: "OFFER BANNER: 'Students Welcome! No Experience Needed!'",
+        body: "Earn ₹2,000 daily just by liking YouTube videos from home! First complete 3 free tasks to get ₹150, then deposit ₹3,000 in our 'VIP Student Task Group' to unlock ₹12,000 bonus:",
+        payload: "Telegram Group Invite: https://t.me/vip_student_earners_2026",
+        isThreat: true,
+        islIcons: "🙅‍♂️💰📉",
+        islGloss: "ISL GLOSS: FAKE JOB • DO NOT PAY • TRAP",
+        islGuide: "Shaking head NO + Pushing away money gesture. Real jobs pay YOU—they never ask students to deposit money first.",
+        cues: [
+          { cls: "r-red", icon: "🚨", text: "ADVANCE-FEE TRAP: Scammers pay ₹150 first to build false trust, then steal thousands once you deposit into 'VIP tasks'." },
+          { cls: "r-amber", icon: "🤑", text: "EASY MONEY LURE: Liking videos has zero real business value—it is a classic task-scam funnel." },
+          { cls: "r-purple", icon: "💬", text: "TELEGRAM REDIRECT: Moving students from WhatsApp to anonymous Telegram groups hides the scammers' identity." }
+        ],
+        explanation: "Never pay registration or 'VIP task' deposits for online part-time jobs. Block the number immediately.",
+        psych: "Financial Shield Rule: If an online job asks you to send money to unlock earnings, it is 100% a scam."
+      },
+      {
+        cat: "SCENARIO 5 • VERIFIED STUDENT PORTAL",
+        title: "Official National Scholarship / DigiLocker Login",
+        app: "🌐 Mobile Web Browser",
+        sender: "scholarships.gov.in / digilocker.gov.in",
+        alert: "SECURITY INDICATOR: 🔒 HTTPS Padlock + Official .gov.in Domain",
+        body: "Sign in to your verified DigiLocker account to download your Class 10th / 12th Digital Marksheet using your registered mobile OTP:",
+        payload: "https://www.digilocker.gov.in/",
+        isThreat: false,
+        islIcons: "✅🏛️🔒",
+        islGloss: "ISL GLOSS: SAFE • GOVERNMENT • VERIFIED",
+        islGuide: "Thumbs up / Checkmark (SAFE) + Locked fist (HTTPS). '.gov.in' domains belong strictly to verified Indian Government portals.",
+        cues: [
+          { cls: "r-green", icon: "✅", text: "VERIFIED .GOV.IN DOMAIN: Only authorized Indian Government institutions can register '.gov.in' websites." },
+          { cls: "r-green", icon: "🔒", text: "SECURE HTTPS CONNECTION: Encrypted connection with no threats, timers, or payment demands." }
+        ],
+        explanation: "Correct! This is a genuine, safe Indian Government portal. Learning to recognize verified '.gov.in' domains helps you use digital services confidently.",
+        psych: "Digital Confidence Tip: Cyber safety isn't about avoiding the internet—it's about knowing which doors are locked and safe."
+      },
+      {
+        cat: "SCENARIO 6 • 'FRIEND IN EMERGENCY' IMPERSONATION",
+        title: "Hacked Friend's Account Asking for Urgent UPI Money",
+        app: "📱 Instagram / WhatsApp Chat",
+        sender: "Best Friend's Account (Hacked)",
+        alert: "URGENT MESSAGE: 'Bro my UPI isn't working, send ₹2,500 fast!'",
+        body: "Hey! Stuck at a clinic right now and my bank server is down. Please scan this QR code and pay ₹2,500 urgently—I'll return it in 1 hour! Don't call, my mic is broken:",
+        payload: "QR Code Image: upi://pay?pa=unknown.agent84@ybl&am=2500",
+        isThreat: true,
+        islIcons: "🤔👥🎥",
+        islGloss: "ISL GLOSS: CHECK FRIEND • VIDEO VERIFY • STOP",
+        islGuide: "Questioning look + Video call sign (VERIFY FACE). Always verify on a quick video call before sending money to a friend.",
+        cues: [
+          { cls: "r-red", icon: "🚨", text: "MISMATCHED UPI ID: Even though the message comes from your friend's account, the QR code belongs to 'unknown.agent84@ybl'." },
+          { cls: "r-amber", icon: "🏥", text: "MEDICAL EMERGENCY + 'DON'T CALL': Scammers invent emergencies and excuses to prevent you from verifying in person or on video." },
+          { cls: "r-purple", icon: "🔓", text: "HACKED ACCOUNT: Your friend's account was likely stolen via a phishing link earlier." }
+        ],
+        explanation: "When a friend asks for money online, ALWAYS verify via a quick video call or meet/message them on another platform—and check the receiver name on UPI before paying.",
+        psych: "Community Protection Tip: If you spot this scam, alert your friend offline so they can recover their hacked account!"
+      }
+    ];
+
+    let idx = 0;
+    let score = 0;
+    let scanned = false;
+    let done = false;
+
+    function renderScenario() {
+      const s = scenarios[idx];
+      scanned = false;
+      done = false;
+
+      document.getElementById("hud-step").textContent = `${idx + 1} / ${scenarios.length}`;
+      document.getElementById("sc-cat").textContent = s.cat;
+      document.getElementById("sc-title").textContent = s.title;
+      document.getElementById("sc-app").textContent = s.app;
+      document.getElementById("sc-sender").textContent = s.sender;
+      document.getElementById("sc-alert").textContent = s.alert;
+      document.getElementById("sc-body").innerHTML = `${s.body}<span class="payload-box">${s.payload}</span>`;
+
+      document.getElementById("isl-icons").textContent = s.islIcons;
+      document.getElementById("isl-gloss").textContent = s.islGloss;
+      document.getElementById("isl-guide").textContent = s.islGuide;
+
+      const radar = document.getElementById("radar-list");
+      radar.style.display = "none";
+      radar.innerHTML = s.cues
+        .map(c => `<div class="radar-item ${c.cls}"><span>${c.icon}</span><div>${c.text}</div></div>`)
+        .join("");
+
+      const fb = document.getElementById("feedback-panel");
+      fb.className = "feedback-panel";
+
+      document.getElementById("btn-block").disabled = false;
+      document.getElementById("btn-scan").disabled = false;
+      document.getElementById("btn-trust").disabled = false;
+
+      document.getElementById("wf-1").classList.add("active");
+      document.getElementById("wf-2").classList.remove("active");
+      document.getElementById("wf-3").classList.remove("active");
+    }
+
+    function scanRadar() {
+      scanned = true;
+      document.getElementById("radar-list").style.display = "flex";
+      document.getElementById("btn-scan").disabled = true;
+      document.getElementById("wf-2").classList.add("active");
+    }
+
+    function decide(userBlocked) {
+      if (done) return;
+      done = true;
+
+      const usedRadar = scanned;
+      scanRadar();
+      document.getElementById("wf-3").classList.add("active");
+
+      document.getElementById("btn-block").disabled = true;
+      document.getElementById("btn-trust").disabled = true;
+
+      const s = scenarios[idx];
+      const correct = userBlocked === s.isThreat;
+      const fb = document.getElementById("feedback-panel");
+      const fbTitle = document.getElementById("fb-title");
+
+      if (correct) {
+        const pts = usedRadar ? 150 : 200;
+        score += pts;
+        document.getElementById("hud-score").textContent = `${score} pts`;
+        document.getElementById("hud-shield").textContent = "FORTIFIED";
+        fb.className = "feedback-panel show fb-ok";
+        fbTitle.textContent = `✅ Threat Neutralized! (+${pts} pts)`;
+      } else {
+        document.getElementById("hud-shield").textContent = "ALERT";
+        fb.className = "feedback-panel show fb-bad";
+        fbTitle.textContent = "❌ Visual Trap Missed! (0 pts)";
+      }
+
+      document.getElementById("fb-body").textContent = s.explanation;
+      document.getElementById("psych-note").textContent = s.psych;
+      document.getElementById("btn-next").textContent =
+        idx === scenarios.length - 1 ? "Claim DHH Defender Certificate ➔" : "Next Youth Scenario ➔";
+    }
+
+    function nextScenario() {
+      idx++;
+      if (idx < scenarios.length) {
+        renderScenario();
+      } else {
+        document.getElementById("workspace").style.display = "none";
+        document.querySelector(".workflow-bar").style.display = "none";
+        document.getElementById("cert-screen").style.display = "block";
+        document.getElementById("cert-score-line").textContent = `Final Resilience Score: ${score} / 1200 pts`;
+      }
+    }
+
+    function updateCertName() {
+      const val = document.getElementById("student-name").value.trim();
+      document.getElementById("cert-display-name").textContent = val || "DHH Youth Cyber Defender";
+    }
+
+    function restartSim() {
+      idx = 0;
+      score = 0;
+      document.getElementById("hud-score").textContent = "0 pts";
+      document.getElementById("hud-shield").textContent = "ACTIVE";
+      document.getElementById("cert-screen").style.display = "none";
+      document.querySelector(".workflow-bar").style.display = "grid";
+      document.getElementById("workspace").style.display = "grid";
+      renderScenario();
+    }
+
+    renderScenario();
+  </script>
+</body>
+</html>

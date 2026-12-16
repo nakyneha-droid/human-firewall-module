@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Human Firewall Initiative | Visual-First Cyber Resilience Drill</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #131c31;
+      --bg-panel: #1a253c;
+      --border: #2a3958;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-teal: #14b8a6;
+      --accent-blue: #3b82f6;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.14);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+    }
+
+    header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shield-logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--accent-teal);
+      font-weight: 600;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pill strong {
+      color: var(--accent-teal);
+      font-size: 1rem;
+    }
+
+    .badge-zero-audio {
+      background: rgba(20, 184, 166, 0.15);
+      border: 1px solid var(--accent-teal);
+      color: #5eead4;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-panel);
+      color: var(--accent-teal);
+      margin-bottom: 10px;
+    }
+
+    .scenario-title {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .scenario-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .message-box {
+      background: #0f172a;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .msg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+
+    .sender-tag {
+      background: var(--bg-panel);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: monospace;
+      color: #e2e8f0;
+    }
+
+    .msg-body {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    .fake-link {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px dashed var(--accent-blue);
+      color: #93c5fd;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.88rem;
+      word-break: break-all;
+    }
+
+    .cue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .cue-item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-left: 4px solid transparent;
+    }
+
+    .cue-red {
+      background: var(--danger-bg);
+      border-left-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .cue-amber {
+      background: var(--warning-bg);
+      border-left-color: var(--warning);
+      color: #fde68a;
+    }
+
+    .cue-purple {
+      background: var(--purple-bg);
+      border-left-color: var(--purple);
+      color: #e9d5ff;
+    }
+
+    .cue-green {
+      background: var(--success-bg);
+      border-left-color: var(--success);
+      color: #bbf7d0;
+    }
+
+    .actions-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    button.action-btn {
+      padding: 13px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button.action-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    button.action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-report {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .btn-analyze {
+      background: var(--bg-panel);
+      color: #93c5fd;
+      border-color: var(--accent-blue);
+    }
+
+    .btn-safe {
+      background: var(--success);
+      color: #052e16;
+      border-color: var(--success);
+    }
+
+    .isl-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .isl-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+
+    .isl-badge {
+      background: var(--accent-blue);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .sign-visual-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .sign-gesture {
+      font-size: 2.6rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .sign-gloss {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      margin-bottom: 6px;
+    }
+
+    .sign-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .feedback-box {
+      display: none;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-correct {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: var(--success);
+    }
+
+    .feedback-wrong {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: var(--danger);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .feedback-text {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .btn-next {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .legend {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .summary-screen {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .summary-screen h2 {
+      font-size: 1.7rem;
+      color: var(--accent-teal);
+      margin-bottom: 10px;
+    }
+
+    .summary-score {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 14px 0;
+    }
+
+    .summary-badge {
+      font-size: 1rem;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="shield-logo">🛡️</div>
+        <div>
+          <h1>THE HUMAN FIREWALL INITIATIVE</h1>
+          <p>Visual-First Cyber Resilience Drill Module (DHH Accessible)</p>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <span class="badge-zero-audio">👁️ 100% Visual • Zero Audio Dependency</span>
+        <div class="stat-pill">Drill: <strong id="drill-counter">1 / 5</strong></div>
+        <div class="stat-pill">Score: <strong id="score-display">0 pts</strong></div>
+        <div class="stat-pill">Shield: <strong id="shield-status">ACTIVE</strong></div>
+      </div>
+    </header>
+
+    <div id="drill-workspace" class="main-grid">
+      <div class="card">
+        <span class="section-tag" id="scenario-category">SCENARIO 1</span>
+        <h2 class="scenario-title" id="scenario-title">Loading Scenario...</h2>
+        <p class="scenario-subtitle">Inspect the visual threat indicators below and choose the safest defense action.</p>
+
+        <div class="message-box">
+          <div class="msg-header">
+            <span><strong>Channel:</strong> <span id="msg-channel">SMS Alert</span></span>
+            <span class="sender-tag" id="msg-sender">Sender</span>
+          </div>
+          <div class="msg-body" id="msg-text"></div>
+        </div>
+
+        <div id="visual-cues-container" class="cue-list" style="display: none;"></div>
+
+        <div class="actions-label">Select Visual Defense Action:</div>
+        <div class="action-grid">
+          <button class="action-btn btn-report" id="btn-report" onclick="submitAnswer(true)">
+            🚨 REPORT &amp; BLOCK
+          </button>
+          <button class="action-btn btn-analyze" id="btn-analyze" onclick="revealCues()">
+            🔍 SCAN VISUAL CUES
+          </button>
+          <button class="action-btn btn-safe" id="btn-safe" onclick="submitAnswer(false)">
+            ✅ TRUST &amp; PROCEED
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="isl-card">
+          <div class="isl-header">
+            <strong>ISL / Visual Concept Signifier</strong>
+            <span class="isl-badge">ISL + VISUAL TAXONOMY</span>
+          </div>
+          <div class="sign-visual-box">
+            <span class="sign-gesture" id="isl-emoji">✋⚠️🔗</span>
+            <div class="sign-gloss" id="isl-gloss">ISL GLOSS</div>
+            <p class="sign-desc" id="isl-desc"></p>
+          </div>
+        </div>
+
+        <div id="feedback-box" class="feedback-box">
+          <div class="feedback-title" id="feedback-title"></div>
+          <p class="feedback-text" id="feedback-text"></p>
+          <button class="btn-next" id="btn-next" onclick="nextDrill()">Next Visual Drill ➔</button>
+        </div>
+
+        <div class="legend">
+          <strong>Color-Coded Threat Taxonomy:</strong>
+          <div class="legend-items">
+            <span><i class="dot" style="background: var(--danger);"></i>Unverified Sender</span>
+            <span><i class="dot" style="background: var(--warning);"></i>Urgency Trap</span>
+            <span><i class="dot" style="background: var(--purple);"></i>Spoofed URL / App</span>
+            <span><i class="dot" style="background: var(--success);"></i>Verified Official</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="summary-screen" class="card summary-screen">
+      <span class="section-tag">TRAINING COMPLETE</span>
+      <h2>Visual Cyber Resilience Certified!</h2>
+      <p style="color: var(--text-muted);">You completed all 5 visual-first threat detection drills with zero audio dependency.</p>
+      <div class="summary-score" id="final-score">0 / 1000 pts</div>
+      <div class="summary-badge" id="summary-badge"></div>
+      <button class="btn-next" style="max-width: 280px;" onclick="restartDrills()">↻ Restart Simulation</button>
+    </div>
+
+    <footer>
+      The Human Firewall Initiative • Founded by K. Neha Rani • Universal Visual Cyber Defense Architecture
+    </footer>
+  </div>
+
+  <script>
+    const drills = [
+      {
+        category: "SCENARIO 1 • INDIAN BANKING / KYC PHISHING",
+        title: "Urgent Bank KYC Block Warning",
+        channel: "SMS Alert",
+        sender: "+91-98210-44109 (Personal Mobile Number)",
+        text: "URGENT: Your Bank Account & UPI will be permanently SUSPENDED within 2 hours due to incomplete PAN KYC. Click immediately to verify:",
+        link: "http://sbi-kyc-instant-verify.net",
+        isScam: true,
+        islEmoji: "✋⚠️🔗",
+        islGloss: "ISL GLOSS: STOP • FAKE LINK • TRAP",
+        islDesc: "Raised open palm (STOP) + Pointing to broken link (FAKE URL). Banks never send KYC links from personal 10-digit numbers.",
+        cues: [
+          { type: "cue-red", icon: "🚨", text: "UNVERIFIED SENDER: Sent from a regular 10-digit mobile number instead of an official bank header (e.g., AD-SBIINB)." },
+          { type: "cue-amber", icon: "⏳", text: "URGENCY TRAP: 'Suspended within 2 hours' is designed to trigger panic so you skip checking details." },
+          { type: "cue-purple", icon: "🔗", text: "SPOOFED DOMAIN: Uses insecure 'http://' and '.net' instead of official '.co.in' or '.bank.in'." }
+        ],
+        explanation: "Banks never ask for KYC updates via SMS links from personal numbers. Always use the official banking app or visit your branch."
+      },
+      {
+        category: "SCENARIO 2 • UPI COLLECT REQUEST FRAUD",
+        title: "Fake Cashback / Refund Approval",
+        channel: "UPI Payment App Pop-up",
+        sender: "merchant.refund99@okaxis",
+        text: "Congratulations! You won ₹4,500 Digital Cashback. Enter your 4-digit or 6-digit UPI PIN now to RECEIVE money directly into your bank account:",
+        link: "upi://pay?pa=merchant.refund99@okaxis&am=4500",
+        isScam: true,
+        islEmoji: "🙅‍♂️💳🔒",
+        islGloss: "ISL GLOSS: NO PIN • RECEIVE MONEY",
+        islDesc: "Shaking head + Crossing hands over keypad (NO PIN). Entering a UPI PIN ALWAYS sends money out—never receives it.",
+        cues: [
+          { type: "cue-red", icon: "🚨", text: "PIN TRAP RULE: You NEVER need to enter a UPI PIN to receive money or cashback." },
+          { type: "cue-purple", icon: "💸", text: "PAYMENT PAYLOAD: The UPI string starts with 'upi://pay', meaning ₹4,500 will be deducted from your account." },
+          { type: "cue-amber", icon: "🎁", text: "BAIT OFFER: Unsolicited cashback rewards are classic social engineering lures." }
+        ],
+        explanation: "Golden Rule of UPI: PIN is ONLY required when money leaves your account. Decline such requests immediately."
+      },
+      {
+        category: "SCENARIO 3 • VERIFIED GOVERNMENT PORTAL",
+        title: "Official DigiLocker Document Verification",
+        channel: "Official Web Portal",
+        sender: "accounts.digitallocker.gov.in",
+        text: "Your academic certificate fetch request from DigiLocker is ready. Sign in using your registered Aadhaar/Mobile OTP on the official government portal:",
+        link: "https://digilocker.gov.in",
+        isScam: false,
+        islEmoji: "✅🏛️🔒",
+        islGloss: "ISL GLOSS: SAFE • GOVERNMENT • LOCKED",
+        islDesc: "Thumbs up / Checkmark (SAFE) + Locked fist (HTTPS ENCRYPTED). Official '.gov.in' domains are verified Indian Government portals.",
+        cues: [
+          { type: "cue-green", icon: "✅", text: "VERIFIED .GOV.IN DOMAIN: Ends strictly with '.gov.in', reserved exclusively for verified Indian government entities." },
+          { type: "cue-green", icon: "🔒", text: "HTTPS ENCRYPTION: Secure TLS padlock protocol with zero pressure or financial demand." }
+        ],
+        explanation: "Correct! This is a legitimate '.gov.in' portal with HTTPS security and no artificial urgency or suspicious redirects."
+      },
+      {
+        category: "SCENARIO 4 • DIGITAL ARREST / IMPERSONATION",
+        title: "Fake Cyber Crime Notice via WhatsApp",
+        channel: "WhatsApp Message",
+        sender: "+91-70441-XXXXX (Generic Police DP)",
+        text: "CYBER CELL NOTICE: An illegal parcel with your Aadhaar was seized. Stay on video/chat and transfer ₹15,000 security deposit within 30 mins to avoid arrest:",
+        link: "WhatsApp Document: Arrest_Warrant_2026.apk",
+        isScam: true,
+        islEmoji: "🛑👮‍♂️📵",
+        islGloss: "ISL GLOSS: FAKE POLICE • DO NOT INSTALL",
+        islDesc: "Hand stop gesture + Crossing out phone file (APK MALWARE). Indian Police never send arrest warrants or demand money on WhatsApp.",
+        cues: [
+          { type: "cue-red", icon: "🚨", text: "MALICIOUS .APK FILE: Downloading '.apk' files installs spyware that reads your screen and OTPs." },
+          { type: "cue-amber", icon: "⏳", text: "FEAR & ISOLATION: '30 mins to avoid arrest' is a psychological 'Digital Arrest' scam tactic." },
+          { type: "cue-purple", icon: "🏛️", text: "IMPERSONATION: Law enforcement never conducts interrogations or collects fines via WhatsApp." }
+        ],
+        explanation: "There is no legal concept of 'Digital Arrest' in India. Never download '.apk' files from WhatsApp and report the number on cybercrime.gov.in (1930)."
+      },
+      {
+        category: "SCENARIO 5 • REMOTE ACCESS APP SCAM",
+        title: "Fake Customer Care Screen-Share Request",
+        channel: "Support Chat Window",
+        sender: "helpdesk-support-care@gmail.com",
+        text: "To process your failed ticket refund, please install AnyDesk / TeamViewer Support App and share the 9-digit screen code shown on your display:",
+        link: "http://anydesk-refund-help.com",
+        isScam: true,
+        islEmoji: "🖥️👁️🚫",
+        islGloss: "ISL GLOSS: SCREEN SHARE • BLOCK ACCESS",
+        islDesc: "Covering eyes / screen with hands (PRIVACY SHIELD). Sharing a 9-digit remote code lets scammers control your entire phone.",
+        cues: [
+          { type: "cue-red", icon: "🚨", text: "FREE EMAIL PROVIDER: Real company support never uses '@gmail.com' addresses." },
+          { type: "cue-purple", icon: "🖥️", text: "REMOTE CONTROL RISK: Screen-sharing apps allow attackers to view your banking passwords and OTP notifications live." },
+          { type: "cue-amber", icon: "⚠️", text: "REFUND PRETEXT: Customer support never needs screen access to issue a refund." }
+        ],
+        explanation: "Never install remote-access tools (AnyDesk, TeamViewer, RustDesk) on the instruction of unknown support agents."
+      }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let cuesRevealed = false;
+    let answered = false;
+
+    function loadDrill() {
+      const d = drills[currentIndex];
+      cuesRevealed = false;
+      answered = false;
+
+      document.getElementById("drill-counter").textContent = `${currentIndex + 1} / ${drills.length}`;
+      document.getElementById("scenario-category").textContent = d.category;
+      document.getElementById("scenario-title").textContent = d.title;
+      document.getElementById("msg-channel").textContent = d.channel;
+      document.getElementById("msg-sender").textContent = d.sender;
+      document.getElementById("msg-text").innerHTML = `${d.text}<br><span class="fake-link">${d.link}</span>`;
+
+      document.getElementById("isl-emoji").textContent = d.islEmoji;
+      document.getElementById("isl-gloss").textContent = d.islGloss;
+      document.getElementById("isl-desc").textContent = d.islDesc;
+
+      const cuesContainer = document.getElementById("visual-cues-container");
+      cuesContainer.style.display = "none";
+      cuesContainer.innerHTML = d.cues
+        .map(c => `<div class="cue-item ${c.type}"><span>${c.icon}</span><div>${c.text}</div></div>`)
+        .join("");
+
+      const feedbackBox = document.getElementById("feedback-box");
+      feedbackBox.className = "feedback-box";
+
+      document.getElementById("btn-report").disabled = false;
+      document.getElementById("btn-analyze").disabled = false;
+      document.getElementById("btn-safe").disabled = false;
+    }
+
+    function revealCues() {
+      cuesRevealed = true;
+      document.getElementById("visual-cues-container").style.display = "flex";
+      document.getElementById("btn-analyze").disabled = true;
+    }
+
+    function submitAnswer(userSaysScam) {
+      if (answered) return;
+      answered = true;
+
+      const usedHint = cuesRevealed;
+      revealCues();
+      document.getElementById("btn-report").disabled = true;
+      document.getElementById("btn-safe").disabled = true;
+
+      const d = drills[currentIndex];
+      const isCorrect = userSaysScam === d.isScam;
+      const feedbackBox = document.getElementById("feedback-box");
+      const feedbackTitle = document.getElementById("feedback-title");
+      const feedbackText = document.getElementById("feedback-text");
+
+      if (isCorrect) {
+        const earned = usedHint ? 150 : 200;
+        score += earned;
+        document.getElementById("score-display").textContent = `${score} pts`;
+        document.getElementById("shield-status").textContent = "FORTIFIED";
+        feedbackBox.className = "feedback-box show feedback-correct";
+        feedbackTitle.textContent = `✅ Threat Neutralized! (+${earned} pts)`;
+      } else {
+        document.getElementById("shield-status").textContent = "BREACHED";
+        feedbackBox.className = "feedback-box show feedback-wrong";
+        feedbackTitle.textContent = "❌ Visual Trap Missed! (0 pts)";
+      }
+
+      feedbackText.textContent = d.explanation;
+      document.getElementById("btn-next").textContent =
+        currentIndex === drills.length - 1 ? "View Final Resilience Report ➔" : "Next Visual Drill ➔";
+    }
+
+    function nextDrill() {
+      currentIndex++;
+      if (currentIndex < drills.length) {
+        loadDrill();
+      } else {
+        document.getElementById("drill-workspace").style.display = "none";
+        const summary = document.getElementById("summary-screen");
+        summary.style.display = "block";
+        document.getElementById("final-score").textContent = `${score} / 1000 pts`;
+        document.getElementById("summary-badge").textContent =
+          score >= 700
+            ? "🛡️ LEVEL: VISUAL CYBER DEFENDER — Ready for Real-World Threat Detection"
+            : "📘 LEVEL: VISUAL TRAINEE — Review Color-Coded Cues & Retry for Mastery";
+      }
+    }
+
+    function restartDrills() {
+      currentIndex = 0;
+      score = 0;
+      document.getElementById("score-display").textContent = "0 pts";
+      document.getElementById("shield-status").textContent = "ACTIVE";
+      document.getElementById("summary-screen").style.display = "none";
+      document.getElementById("drill-workspace").style.display = "grid";
+      loadDrill();
+    }
+
+    loadDrill();
+  </script>
+</body>
+</html>

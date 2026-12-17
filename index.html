@@ -1248,6 +1248,66 @@ function replyTHFI() {
 if (chatSend) chatSend.onclick = replyTHFI;
 if (chatInput) chatInput.onkeypress = (e) => { if (e.key === 'Enter') replyTHFI(); };
 </script>
+<!-- HIGH-CONVERSION CLEAN ACADEMY TRANSFORMATION (ZERO CONFUSION + DIRECT EARNING) -->
+<div id="cleanTopBar" style="background:linear-gradient(90deg,#0f172a,#162038);border-bottom:1px solid #14b8a6;padding:8px 16px;text-align:center;font-family:sans-serif;font-size:12.5px;color:#f8fafc">
+  🎓 <b>MSME Certified Skill Academy &amp; Career Hub</b> • Practical Certificate Courses (Class 1 Free Demo) • UPI: <b style="color:#fbbf24">7489933842@ybl</b>
+</div>
+
+<section id="earningHub" style="max-width:1100px;margin:28px auto;padding:26px 20px;background:#0f172a;border:2px solid #14b8a6;border-radius:18px;color:#f8fafc;font-family:sans-serif;text-align:center">
+  <span style="background:rgba(245,158,11,0.16);color:#fcd34d;padding:5px 14px;border-radius:99px;font-size:11.5px;font-weight:bold">DIRECT ENROLLMENT &amp; FEE GATEWAY • K NEHA RANI</span>
+  <h2 style="color:#14b8a6;margin:12px 0 6px;font-size:1.5rem">💳 Instant Course Enrollment &amp; Counseling Payment</h2>
+  <p style="font-size:13.5px;color:#cbd5e1;max-width:650px;margin:0 auto 16px">Select your Skill Certificate Program or 1-on-1 Counseling session below. Pay directly via any UPI app (PhonePe, GPay, Paytm) and email your screenshot to <b>Nakyneha@gmail.com</b> for instant batch access &amp; MSME certificate registration.</p>
+  
+  <div style="display:inline-block;background:#162038;padding:12px 24px;border-radius:12px;border:1px solid #fbbf24;margin-bottom:16px">
+    <div style="font-size:11px;color:#94a3b8">Official MSME UPI ID:</div>
+    <div style="font-size:19px;font-weight:bold;color:#14b8a6;margin:4px 0">7489933842@ybl</div>
+    <button onclick="navigator.clipboard.writeText('7489933842@ybl');alert('UPI ID Copied: 7489933842@ybl')" style="padding:6px 14px;background:#fbbf24;color:#070b14;font-weight:bold;border:none;border-radius:6px;cursor:pointer;font-size:12px">📋 Copy UPI ID</button>
+    <button onclick="if(prompt('Founder Admin Passcode:')==='NEHA2026'){alert('Verified Admin: K NEHA RANI (MSME Registered)');}else{alert('Access Denied');}" style="margin-left:8px;padding:6px 14px;background:#0f172a;color:#5eead4;border:1px solid #14b8a6;font-weight:bold;border-radius:6px;cursor:pointer;font-size:12px">🔐 Admin</button>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+    <a href="upi://pay?pa=7489933842@ybl&pn=K%20NEHA%20RANI&am=399&cu=INR&tn=CyberPsychologyCert" style="padding:12px 18px;background:#14b8a6;color:#070b14;font-weight:bold;border-radius:10px;text-decoration:none;font-size:13.5px">Enroll Cyber-Psychology (₹399)</a>
+    <a href="upi://pay?pa=7489933842@ybl&pn=K%20NEHA%20RANI&am=499&cu=INR&tn=EthicalHackingCert" style="padding:12px 18px;background:#14b8a6;color:#070b14;font-weight:bold;border-radius:10px;text-decoration:none;font-size:13.5px">Enroll Ethical Hacking (₹499)</a>
+    <a href="upi://pay?pa=7489933842@ybl&pn=K%20NEHA%20RANI&am=799&cu=INR&tn=CareerCounseling" style="padding:12px 18px;background:#fbbf24;color:#070b14;font-weight:bold;border-radius:10px;text-decoration:none;font-size:13.5px">Book Career Session (₹799)</a>
+    <a href="upi://pay?pa=7489933842@ybl&pn=K%20NEHA%20RANI&am=999&cu=INR&tn=CrisisFamilyCounseling" style="padding:12px 18px;background:#fbbf24;color:#070b14;font-weight:bold;border-radius:10px;text-decoration:none;font-size:13.5px">Book Family/Crisis Session (₹999)</a>
+  </div>
+</section>
+
+<script>
+// 1. Remove confusing Prize Games, Gift Vault & duplicate bottom boxes
+document.querySelectorAll('h2, h3, h4, section, div').forEach(el => {
+  const t = (el.textContent || '').trim();
+  if (el.id !== 'earningHub' && el.id !== 'cleanTopBar' && el.id !== 'thfiChatBox') {
+    if (
+      t.startsWith('Play Cyber Drills, Win Bronze') ||
+      t.startsWith('Unlock Your Exclusive Personal Career & Security Gift') ||
+      t.startsWith('🌐 Global Cyber News & Founder ID Hub') ||
+      t.startsWith('🤟 Indian Sign Language (ISL) Visual Cyber Safety Course') ||
+      t.startsWith('🤖 THFI Smart Help Assistant') ||
+      t.startsWith('💳 Direct Fee & Counseling UPI Gateway')
+    ) {
+      let container = el.closest('section') || el.parentElement;
+      if (container && container.id !== 'earningHub') container.style.display = 'none';
+      el.style.display = 'none';
+    }
+  }
+});
+
+// 2. Fix all Read Article buttons so they open smoothly
+document.querySelectorAll('button').forEach(btn => {
+  if (btn.textContent.includes('Read Article')) {
+    const body = btn.nextElementSibling;
+    if (body) {
+      body.style.display = 'none';
+      btn.onclick = () => {
+        const open = body.style.display === 'block';
+        body.style.display = open ? 'none' : 'block';
+        btn.textContent = open ? 'Read Article ▾' : 'Close Article ▴';
+      };
+    }
+  }
+});
+</script>
 
 </body>
 </html>

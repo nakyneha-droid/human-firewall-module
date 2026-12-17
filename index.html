@@ -1155,6 +1155,99 @@ function askTHFI() {
   document.getElementById('botQ').value = '';
 }
 </script>
+<!-- CLEAN PSYCHOLOGY LAYOUT + WORKING SMART BOT + UPI + LOGO + ADMIN -->
+<section id="payHub" style="max-width:1100px;margin:28px auto;padding:22px;background:#0f172a;border:1px solid #14b8a6;border-radius:16px;color:#f8fafc;font-family:sans-serif;text-align:center">
+  <span style="background:rgba(20,184,166,0.16);color:#5eead4;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:bold">07 • OFFICIAL MSME PAYMENT &amp; FOUNDER VAULT</span>
+  <h3 style="color:#fbbf24;margin:10px 0 6px;font-size:1.3rem">💳 Direct Fee &amp; Counseling UPI Gateway</h3>
+  <p style="font-size:13px;color:#94a3b8;margin-bottom:14px">Official UPI ID: <b style="color:#14b8a6">7489933842@ybl</b> (K NEHA RANI)</p>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:12px">
+    <a href="upi://pay?pa=7489933842@ybl&pn=K%20NEHA%20RANI&am=399&cu=INR&tn=CyberPsychology" style="padding:10px 16px;background:#14b8a6;color:#070b14;font-weight:bold;border-radius:8px;text-decoration:none;font-size:13px">Pay ₹399 (Cyber-Psych)</a>
+    <a href="upi://pay?pa=7489933842@ybl&pn=K%20NEHA%20RANI&am=499&cu=INR&tn=EthicalHacking" style="padding:10px 16px;background:#14b8a6;color:#070b14;font-weight:bold;border-radius:8px;text-decoration:none;font-size:13px">Pay ₹499 (Ethical Hacking)</a>
+    <a href="upi://pay?pa=7489933842@ybl&pn=K%20NEHA%20RANI&am=799&cu=INR&tn=CareerCounseling" style="padding:10px 16px;background:#fbbf24;color:#070b14;font-weight:bold;border-radius:8px;text-decoration:none;font-size:13px">Pay ₹799 (Career Session)</a>
+    <button onclick="navigator.clipboard.writeText('7489933842@ybl');alert('UPI ID Copied: 7489933842@ybl')" style="padding:10px 16px;background:#162038;color:#f8fafc;border:1px solid #243252;font-weight:bold;border-radius:8px;cursor:pointer;font-size:13px">📋 Copy UPI</button>
+    <button onclick="if(prompt('Founder Admin Passcode:')==='NEHA2026'){alert('Verified Admin: K NEHA RANI (MSME Registered)');}else{alert('Access Denied');}" style="padding:10px 16px;background:#162038;color:#fbbf24;border:1px solid #fbbf24;font-weight:bold;border-radius:8px;cursor:pointer;font-size:13px">🔐 Admin</button>
+  </div>
+</section>
+
+<button id="thfiChatBtn" style="position:fixed;bottom:18px;right:18px;z-index:9999;background:linear-gradient(135deg,#14b8a6,#3b82f6);color:#fff;font-weight:bold;border:none;padding:13px 18px;border-radius:99px;box-shadow:0 6px 20px rgba(0,0,0,0.6);cursor:pointer;font-size:14px">💬 Ask Help Me (AI)</button>
+<div id="thfiChatBox" style="display:none;position:fixed;bottom:74px;right:18px;width:310px;background:#0f172a;border:1px solid #14b8a6;border-radius:16px;padding:15px;z-index:9999;color:#f8fafc;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,0.8)">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <strong style="color:#14b8a6;font-size:14px">🤖 THFI Smart AI Assistant</strong>
+    <span id="thfiCloseChat" style="cursor:pointer;color:#94a3b8;font-weight:bold">✕</span>
+  </div>
+  <div id="thfiChatLog" style="font-size:12.5px;background:#162038;padding:10px;border-radius:10px;min-height:65px;max-height:160px;overflow-y:auto;margin-bottom:10px;color:#e2e8f0;line-height:1.45">
+    Namaste! Ask me anything about <b>Courses, Fees, UPI, ISL Deaf Course, Career Test, Counseling</b> or <b>Internships</b>.
+  </div>
+  <div style="display:flex;gap:6px">
+    <input id="thfiChatInput" type="text" placeholder="Type your question here..." style="flex:1;padding:8px 10px;border-radius:8px;border:1px solid #243252;background:#070b14;color:#fff;font-size:12.5px" />
+    <button id="thfiChatSend" style="padding:8px 14px;background:#fbbf24;color:#070b14;font-weight:bold;border:none;border-radius:8px;cursor:pointer;font-size:12.5px">Send</button>
+  </div>
+</div>
+
+<script>
+// 1. Clean up duplicate clutter sections at bottom so page has zero confusion
+document.querySelectorAll('section, div').forEach(el => {
+  if (el.id !== 'payHub' && el.id !== 'thfiChatBox' && el.innerText && (el.innerText.includes('Global Cyber News & Founder ID Hub') || el.innerText.includes('Indian Sign Language (ISL) Visual Cyber Safety Course'))) {
+    if (el.tagName === 'SECTION') el.remove();
+  }
+});
+
+// 2. Custom Shield SVG Logo in Header
+const badge = document.querySelector('.logo-badge');
+if (badge) {
+  badge.innerHTML = '<svg width="26" height="26" viewBox="0 0 64 64" fill="none"><path d="M32 4L10 13V30C10 44.5 19.4 57.8 32 61C44.6 57.8 54 44.5 54 30V13L32 4Z" fill="#070b14" stroke="#fbbf24" stroke-width="5"/><path d="M23 22V42M41 22V42M23 32H41" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
+}
+
+// 3. Fix all Read Article buttons
+document.querySelectorAll('button').forEach(btn => {
+  if (btn.textContent.includes('Read Article')) {
+    const box = btn.nextElementSibling;
+    if (box) {
+      box.style.display = 'none';
+      btn.onclick = () => {
+        const isOpen = box.style.display === 'block';
+        box.style.display = isOpen ? 'none' : 'block';
+        btn.textContent = isOpen ? 'Read Article ▾' : 'Close Article ▴';
+      };
+    }
+  }
+});
+
+// 4. Working AI Smart Reply + Voice Bot
+const chatBtn = document.getElementById('thfiChatBtn');
+const chatBox = document.getElementById('thfiChatBox');
+const closeChat = document.getElementById('thfiCloseChat');
+const chatSend = document.getElementById('thfiChatSend');
+const chatInput = document.getElementById('thfiChatInput');
+const chatLog = document.getElementById('thfiChatLog');
+
+if (chatBtn && chatBox) {
+  chatBtn.onclick = () => { chatBox.style.display = chatBox.style.display === 'block' ? 'none' : 'block'; };
+  closeChat.onclick = () => { chatBox.style.display = 'none'; };
+}
+
+function replyTHFI() {
+  const q = chatInput.value.trim().toLowerCase();
+  if (!q) return;
+  let ans = "I am THFI Assistant for K NEHA RANI (MSME Registered). You can explore Courses (₹399/₹499 with Free Demo), Free ISL Course, RIASEC Career Test, or email Nakyneha@gmail.com.";
+  if (q.includes('hi') || q.includes('hello') || q.includes('namaste')) ans = "Namaste! Welcome to The Human Firewall Initiative. How can I guide you today?";
+  else if (q.includes('course') || q.includes('fee') || q.includes('price') || q.includes('demo') || q.includes('hack')) ans = "Module 1 is a FREE Demo! Full 6-week Cyber-Psychology is ₹399 and Practical Ethical Hacking is ₹499, including a 1-Month MSME Internship.";
+  else if (q.includes('upi') || q.includes('pay')) ans = "You can pay directly via UPI ID 7489933842@ybl using the payment buttons in Section 07 above.";
+  else if (q.includes('isl') || q.includes('deaf') || q.includes('sign') || q.includes('hearing')) ans = "Click 'Launch Live Visual Module' in Section 01 for our 100% Free, Zero-Audio Indian Sign Language (ISL) Cyber Shield.";
+  else if (q.includes('career') || q.includes('job') || q.includes('counsel') || q.includes('test')) ans = "Take our free Holland RIASEC Career Profiler in Section 04 or book a 1-on-1 session with K NEHA RANI (CCI Certified Career Counsellor).";
+  else if (q.includes('medal') || q.includes('certificate') || q.includes('game')) ans = "Complete the 3 Cyber Drills in Section 02 to win Bronze, Silver, or Gold Medals and download your signed certificate!";
+  chatLog.innerHTML = "<div style='color:#94a3b8;margin-bottom:4px'><b>You:</b> " + chatInput.value + "</div><div style='color:#5eead4'><b>AI:</b> " + ans + "</div>";
+  chatInput.value = '';
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(ans);
+    u.lang = 'en-IN';
+    window.speechSynthesis.speak(u);
+  } catch(e) {}
+}
+if (chatSend) chatSend.onclick = replyTHFI;
+if (chatInput) chatInput.onkeypress = (e) => { if (e.key === 'Enter') replyTHFI(); };
+</script>
 
 </body>
 </html>

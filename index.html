@@ -3,30 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>K. Neha Rani | The Human Firewall Initiative</title>
+  <title>K Neha Rani | The Human Firewall Initiative</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     html { scroll-behavior: smooth; }
     body { background: #0b1120; color: #f3f4f6; line-height: 1.6; }
-    header { position: sticky; top: 0; background: #0b1120f5; border-bottom: 1px solid #1f2937; padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 50; }
-    .logo { font-weight: 700; font-size: 1.1rem; } .logo span { color: #38bdf8; }
-    nav a { color: #9ca3af; margin-left: 14px; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    header { position: sticky; top: 0; background: rgba(11, 17, 32, 0.96); border-bottom: 1px solid #1f2937; padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 50; }
+    .logo { font-weight: 700; font-size: 1.15rem; color: #fff; } .logo span { color: #38bdf8; }
+    nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    nav a { color: #9ca3af; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
     nav a:hover { color: #38bdf8; }
     .btn { background: #38bdf8; color: #0b1120; border: none; padding: 11px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; font-size: 0.92rem; }
     .btn-amb { background: #fbbf24; color: #451a03; }
+    .btn-grn { background: #34d399; color: #064e3b; }
     .btn-out { background: transparent; color: #f3f4f6; border: 1px solid #374151; }
-    section, .hero { max-width: 1050px; margin: auto; padding: 44px 5%; }
-    .hero { text-align: center; padding-top: 56px; }
-    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin: 10px 0; } .hero h1 span { color: #38bdf8; }
-    .hero p { color: #9ca3af; max-width: 680px; margin: 0 auto 22px; }
-    h2 { font-size: 1.55rem; margin-bottom: 6px; }
-    .sub { color: #9ca3af; margin-bottom: 22px; font-size: 0.94rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 20px; }
-    .tag { display: inline-block; font-size: 0.74rem; font-weight: 700; color: #38bdf8; background: #38bdf822; padding: 3px 9px; border-radius: 5px; margin-bottom: 8px; }
+    section, .hero { max-width: 1080px; margin: auto; padding: 42px 5%; }
+    .hero { text-align: center; padding-top: 54px; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 10px 0; } .hero h1 span { color: #38bdf8; }
+    .hero p { color: #9ca3af; max-width: 700px; margin: 0 auto 22px; }
+    h2 { font-size: 1.6rem; margin-bottom: 6px; }
+    .sub { color: #9ca3af; margin-bottom: 20px; font-size: 0.94rem; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tab-btn { background: #111827; color: #9ca3af; border: 1px solid #1f2937; padding: 8px 16px; border-radius: 99px; cursor: pointer; font-weight: 600; font-size: 0.88rem; }
+    .tab-btn.active { background: #38bdf8; color: #0b1120; border-color: #38bdf8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 18px; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 20px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+    .card:hover { border-color: #38bdf8; transform: translateY(-3px); }
+    .tag { display: inline-block; font-size: 0.74rem; font-weight: 700; color: #38bdf8; background: #38bdf822; padding: 3px 9px; border-radius: 5px; margin-bottom: 8px; width: fit-content; }
     .tag.isl { color: #fbbf24; background: #fbbf2422; }
-    details { margin-top: 12px; border-top: 1px solid #1f2937; padding-top: 10px; }
-    summary { cursor: pointer; color: #38bdf8; font-weight: 600; font-size: 0.9rem; }
+    .tag.res { color: #34d399; background: #34d39922; }
+    .card-foot { margin-top: 14px; padding-top: 10px; border-top: 1px solid #1f2937; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); display: none; justify-content: center; align-items: center; padding: 16px; z-index: 999; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #111827; border: 1px solid #38bdf8; border-radius: 14px; max-width: 600px; width: 100%; padding: 24px; max-height: 88vh; overflow-y: auto; position: relative; }
+    .close-btn { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #9ca3af; font-size: 1.8rem; cursor: pointer; }
+    .modal h3 { font-size: 1.35rem; margin-bottom: 6px; color: #fff; }
+    .modal-sub { color: #34d399; font-weight: 700; margin-bottom: 14px; font-size: 0.95rem; }
+    .modal-sec { margin-bottom: 12px; font-size: 0.93rem; color: #e5e7eb; }
+    .modal-sec strong { color: #38bdf8; display: block; margin-bottom: 3px; }
     .box { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 24px; max-width: 680px; margin: auto; }
     input, select, textarea { width: 100%; padding: 11px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #374151; background: #0b1120; color: #f3f4f6; font-size: 0.93rem; }
     .consent-box { background: #0b1120; border: 1px solid #374151; padding: 12px; border-radius: 8px; margin-bottom: 14px; font-size: 0.85rem; color: #d1d5db; }
@@ -40,8 +54,8 @@
 <header>
   <div class="logo">Human<span>Firewall</span></div>
   <nav>
-    <a href="#research">Research</a>
-    <a href="#workshops">Workshops</a>
+    <a href="#research">Research Papers</a>
+    <a href="#programs">Workshops & Courses</a>
     <a href="#counselling">Counselling & ISL</a>
     <a href="#contact">Book / Contact</a>
   </nav>
@@ -49,105 +63,57 @@
 
 <div class="hero">
   <div class="tag">MSME Registered • K. Neha Rani • Durg–Bhilai, India</div>
-  <h1>Cyber Resilience, <span>Research</span> & Inclusive Counselling</h1>
-  <p>Bridging human psychology, cyber forensics, original research whitepapers, institutional workshops, and Indian Sign Language (ISL) accessible guidance.</p>
-  <a href="#research" class="btn">Read Research & Papers</a>
-  <a href="#workshops" class="btn btn-out">Workshops & Training</a>
+  <h1>Cyber Psychology, <span>Research</span> & Inclusive Counselling</h1>
+  <p>Original research in digital forensics & behavioral security, institutional workshops, skill training, and Indian Sign Language (ISL) accessible counselling.</p>
+  <a href="#research" class="btn btn-grn">Read Research Papers</a>
+  <a href="#programs" class="btn">Workshops & Courses</a>
   <a href="#contact" class="btn btn-amb">Book Session / Contact</a>
 </div>
 
 <section id="research">
-  <h2>Research Papers & Policy Whitepapers</h2>
-  <p class="sub">Original work on cyber psychology, social engineering, and inclusive digital safety.</p>
-  <div class="grid">
-    <div class="card">
-      <div class="tag">Research Paper • Cyber Psychology</div>
-      <h3>Human Vulnerability & Social Engineering</h3>
-      <p style="color:#9ca3af;font-size:0.9rem;margin-top:6px;">Behavioral analysis of urgency, fear, and authority triggers in modern digital frauds.</p>
-      <details>
-        <summary>View Abstract & Details</summary>
-        <p style="font-size:0.87rem;color:#d1d5db;margin-top:8px;">Explores how cognitive biases bypass technical firewalls and presents a preventive human-centric defense framework for students and institutions.</p>
-      </details>
-    </div>
-    <div class="card">
-      <div class="tag isl">Whitepaper • Inclusive Resilience</div>
-      <h3>Cyber Safety for Deaf & Hard-of-Hearing Communities</h3>
-      <p style="color:#9ca3af;font-size:0.9rem;margin-top:6px;">Visual-first scam detection modules and Indian Sign Language (ISL) accessibility frameworks.</p>
-      <details>
-        <summary>View Abstract & Details</summary>
-        <p style="font-size:0.87rem;color:#d1d5db;margin-top:8px;">Addresses communication gaps in digital fraud alerts and outlines visual scam-prevention training models.</p>
-      </details>
-    </div>
-  </div>
+  <h2>Research Papers & Academic Presentations</h2>
+  <p class="sub">Kisi bhi research paper par tap karein — Full Abstract, Methodology aur Findings khul jayengi.</p>
+  <div class="grid" id="researchGrid"></div>
 </section>
 
-<section id="workshops">
-  <h2>Workshops & Institutional Training</h2>
-  <p class="sub">Tap "View Syllabus & Fee" on any card to expand full details.</p>
-  <div class="grid">
-    <div class="card">
-      <div class="tag">Campus Workshop • 2–3 Hours</div>
-      <h3>Human Firewall Student Workshop</h3>
-      <p style="color:#34d399;font-weight:700;margin-top:4px;">₹4,999 / Batch (Up to 150 Students)</p>
-      <details>
-        <summary>View Syllabus & Fee</summary>
-        <p style="font-size:0.87rem;color:#d1d5db;margin-top:8px;">Live phishing & Digital Arrest simulation, manipulation psychology, 1930 reporting workflow, and participant e-certificates.</p>
-      </details>
-    </div>
-    <div class="card">
-      <div class="tag">Faculty & NGO Training • Half Day</div>
-      <h3>Digital Hygiene & Cyberbullying Response</h3>
-      <p style="color:#34d399;font-weight:700;margin-top:4px;">₹7,999 / Batch (30–80 Staff)</p>
-      <details>
-        <summary>View Syllabus & Fee</summary>
-        <p style="font-size:0.87rem;color:#d1d5db;margin-top:8px;">Institutional data safety, spotting student online distress, and safe escalation protocols.</p>
-      </details>
-    </div>
+<section id="programs">
+  <h2>Workshops, Training & Skill Courses</h2>
+  <p class="sub">Category chunein ya kisi bhi card par tap karke Fee, Syllabus, Eligibility aur Benefits kholein.</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="filterItems('all', this)">All Programs</button>
+    <button class="tab-btn" onclick="filterItems('workshop', this)">Workshops & Training</button>
+    <button class="tab-btn" onclick="filterItems('course', this)">Skill Courses</button>
   </div>
+  <div class="grid" id="programGrid"></div>
 </section>
 
 <section id="counselling">
-  <h2>Counselling & Guidance Services</h2>
-  <p class="sub">Confidential 1-on-1 sessions available in Spoken Languages and <strong>Indian Sign Language (ISL)</strong>.</p>
-  <div class="grid">
-    <div class="card">
-      <div class="tag">Career & Academic • ₹399–₹499</div>
-      <h3>Career & Student Guidance</h3>
-      <p style="color:#9ca3af;font-size:0.9rem;margin-top:6px;">Stream selection, higher studies clarity, skill roadmap, and exam stress support.</p>
-    </div>
-    <div class="card">
-      <div class="tag">Family & Well-being • ₹499–₹699</div>
-      <h3>Family & Cyber Stress Counselling</h3>
-      <p style="color:#9ca3af;font-size:0.9rem;margin-top:6px;">Family communication, digital screen conflicts, and emotional recovery after online fraud or harassment.</p>
-    </div>
-    <div class="card" style="border-color:#fbbf2466;">
-      <div class="tag isl">Inclusive Support • ISL</div>
-      <h3>Indian Sign Language (ISL) Counselling</h3>
-      <p style="color:#9ca3af;font-size:0.9rem;margin-top:6px;">Accessible 1-on-1 career, family, and digital safety guidance in Indian Sign Language (ISL).</p>
-    </div>
-  </div>
+  <h2>Counselling & Guidance Services (with Consent)</h2>
+  <p class="sub">Kisi bhi counselling card par tap karke session details aur process dekhein — <strong>Indian Sign Language (ISL)</strong> support sabke liye available hai.</p>
+  <div class="grid" id="counselGrid"></div>
 </section>
 
 <section id="contact">
-  <h2>Book a Session / Workshop (with Informed Consent)</h2>
-  <p class="sub">Details bhar kar Submit karein — aapka message seedha <strong>Nakyneha@gmail.com</strong> par jayega.</p>
+  <h2>Book Session / Workshop / Request Full Paper</h2>
+  <p class="sub">Form bhar kar Submit karein — details seedha <strong>Nakyneha@gmail.com</strong> par jayengi.</p>
   <div class="box">
     <form action="https://formsubmit.co" method="POST">
-      <input type="hidden" name="_subject" value="New Website Inquiry - The Human Firewall Initiative" />
+      <input type="hidden" name="_subject" value="New Inquiry - The Human Firewall Initiative" />
       <input type="hidden" name="_captcha" value="false" />
 
       <input type="text" name="Full_Name" placeholder="Your Full Name / Institution Name" required />
       <input type="email" name="Email" placeholder="Your Email Address" required />
       <input type="tel" name="WhatsApp_Number" placeholder="Your WhatsApp / Contact Number" required />
 
-      <select name="Service_Requested" required>
-        <option value="">-- Select Service --</option>
-        <option value="Career & Academic Counselling">Career & Academic Counselling</option>
+      <select id="serviceSelect" name="Service_Requested" required>
+        <option value="">-- Select Service / Paper / Program --</option>
+        <option value="Career & Academic Guidance Counselling">Career & Academic Guidance Counselling</option>
         <option value="Family & Interpersonal Counselling">Family & Interpersonal Counselling</option>
         <option value="Cyber Fraud / Online Stress Support">Cyber Fraud / Online Stress Support</option>
         <option value="Indian Sign Language (ISL) Counselling">Indian Sign Language (ISL) Counselling</option>
-        <option value="College / Institutional Workshop">College / Institutional Workshop</option>
-        <option value="Research Collaboration / Paper Inquiry">Research Collaboration / Paper Inquiry</option>
+        <option value="Campus & Institutional Workshop">Campus & Institutional Workshop</option>
+        <option value="40-Hr Cyber Psychology Skill Course">40-Hr Cyber Psychology Skill Course</option>
+        <option value="Request Full Research Paper PDF">Request Full Research Paper PDF</option>
       </select>
 
       <select name="Preferred_Mode">
@@ -156,9 +122,29 @@
         <option value="In-Person (Durg-Bhilai)">Preferred Mode: In-Person (Durg–Bhilai)</option>
       </select>
 
-      <textarea name="Message" rows="4" placeholder="Apni situation, preferred time, ya workshop details yahan likhein..." required></textarea>
+      <textarea name="Message" rows="4" placeholder="Apni situation, preferred time, ya workshop/paper details yahan likhein..." required></textarea>
 
       <div class="consent-box">
         <label>
           <input type="checkbox" name="Informed_Consent" value="Agreed" required />
           <span>
+            <strong>Informed Consent:</strong> I voluntarily request counselling, training, or academic material from K. Neha Rani (The Human Firewall Initiative). I understand that sessions are confidential within ethical limits, focus on guidance and well-being, and are not a substitute for emergency psychiatric/medical care (for urgent crisis, contact Tele-MANAS 14416 or emergency services).
+          </span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn" style="width: 100%;">Submit Request Directly to Email</button>
+    </form>
+  </div>
+</section>
+
+<footer>© 2026 K Neha Rani • The Human Firewall Initiative (MSME Registered) • Durg–Bhilai, India</footer>
+
+<div class="modal-bg" id="detailModal" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="close-btn" onclick="closeModal()">&times;</button>
+    <div class="tag" id="mTag"></div>
+    <h3 id="mTitle"></h3>
+    <div class="modal-sub" id="mSub"></div>
+    <div class="modal-sec"><strong>Overview / Abstract:</strong><span id="mDesc"></span></div>
+    <div class="modal-sec"><strong>Key Modules / Highlights:</strong><span id="mPoints"></span></div>

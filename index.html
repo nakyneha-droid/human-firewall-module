@@ -3,242 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE HUMAN FIREWALL INITIATIVE | K NEHA RANI</title>
+  <title>THE HUMAN FIREWALL INITIATIVE | K NEHA RANI — Career, Cyber-Psychology & Inclusive Skill Hub</title>
   <style>
-    body { margin:0; background:#070b14; color:#f8fafc; font-family:sans-serif; line-height:1.6; }
-    header { background:#0f172a; border-bottom:1px solid #1e293b; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; position:sticky; top:0; z-index:99; }
+    body { margin:0; background:#070b14; color:#f8fafc; font-family:'Segoe UI',system-ui,sans-serif; line-height:1.6; }
+    header { background:rgba(15,23,42,0.95); border-bottom:1px solid #1e293b; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; position:sticky; top:0; z-index:99; backdrop-filter:blur(10px); }
     .brand { display:flex; align-items:center; gap:10px; }
     .brand img { height:44px; border-radius:8px; }
-    .wrap { max-width:1080px; margin:0 auto; padding:22px 16px; }
-    .hero { background:#0f172a; border:1px solid #14b8a6; border-radius:16px; padding:28px 18px; text-align:center; margin-bottom:22px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; margin-bottom:22px; }
+    .wrap { max-width:1120px; margin:0 auto; padding:22px 16px; }
+    .hero { background:radial-gradient(circle at top right,rgba(20,184,166,0.18),transparent 60%),#0f172a; border:1px solid #14b8a6; border-radius:18px; padding:30px 18px; text-align:center; margin-bottom:24px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-bottom:26px; }
     .card { background:#0f172a; border:1px solid #243252; border-radius:14px; padding:18px; }
-    .btn { display:inline-block; padding:9px 15px; border-radius:8px; font-weight:bold; text-decoration:none; border:none; cursor:pointer; font-size:13px; margin:4px 2px; }
+    .btn { display:inline-block; padding:10px 15px; border-radius:8px; font-weight:bold; text-decoration:none; border:none; cursor:pointer; font-size:13px; margin:4px 2px; }
     .teal { background:#14b8a6; color:#070b14; }
     .gold { background:#fbbf24; color:#070b14; }
-    input, select { width:92%; padding:9px; margin:6px 0; border-radius:8px; border:1px solid #334155; background:#162038; color:#fff; }
-    .ans { display:none; margin-top:10px; padding-top:8px; border-top:1px solid #243252; font-size:13px; color:#cbd5e1; }
-    footer { text-align:center; padding:18px; color:#94a3b8; font-size:12px; border-top:1px solid #1e293b; }
+    .red { background:#ef4444; color:#fff; }
+    .purple { background:#a855f7; color:#fff; }
+    .dark { background:#162038; color:#5eead4; border:1px solid #14b8a6; }
+    input, select, textarea { width:93%; padding:9px; margin:6px 0; border-radius:8px; border:1px solid #334155; background:#162038; color:#fff; font-size:13px; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:10000; align-items:center; justify-content:center; padding:14px; overflow-y:auto; }
+    .mbox { background:#0f172a; border:2px solid #14b8a6; border-radius:16px; max-width:480px; width:100%; padding:20px; color:#f8fafc; position:relative; max-height:90vh; overflow-y:auto; }
+    .badge { display:inline-block; padding:3px 10px; border-radius:99px; font-size:11px; font-weight:bold; margin-bottom:6px; }
+    footer { text-align:center; padding:22px; color:#94a3b8; font-size:12px; border-top:1px solid #1e293b; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+      <img src="logo.png" alt="THFI Logo" onerror="this.style.display='none'">
       <div>
         <strong style="font-size:15px">THE HUMAN FIREWALL INITIATIVE</strong><br>
-        <span style="font-size:11.5px;color:#14b8a6">K NEHA RANI • MSME Registered</span>
+        <span style="font-size:11px;color:#14b8a6">K NEHA RANI • MSME Registered • CCI Certified (CN/CCI/7852643)</span>
       </div>
     </div>
     <div>
-      <button class="btn gold" onclick="if(prompt('Admin Code:')==='NEHA2026'){alert('Verified Admin: K NEHA RANI');}else{alert('Denied');}">🔐 Admin</button>
+      <button class="btn red" onclick="openEmergency()">🚨 Scam Help (1930)</button>
+      <a href="#sanctuary" class="btn purple">🤍 Safe Listening</a>
     </div>
   </header>
 
   <div class="wrap">
+    <!-- HERO -->
     <section class="hero">
-      <span style="background:#162038;color:#fbbf24;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:bold">MSME REGISTERED • ISL ACCESSIBLE • CAREER LAUNCHPAD</span>
-      <h1 style="margin:12px 0 8px;font-size:24px">Cyber Resilience, Applied Psychology &amp; Skill Academy</h1>
-      <p style="color:#94a3b8;max-width:700px;margin:0 auto 14px;font-size:14px">Visual-first cyber safety for Deaf &amp; Hard-of-Hearing youth and practical job-ready certifications for freshers.</p>
-      <a href="#courses" class="btn teal">🎓 Courses &amp; Free Demo</a>
-      <a href="dhh-youth-cyber-shield.html" class="btn gold">🤟 Free ISL Deaf Module ↗</a>
+      <span class="badge" style="background:#162038;color:#fbbf24">INDIA &amp; GLOBAL ACCESS • 10TH/12TH TO PRO • UN CRPD &amp; ISL ALIGNED</span>
+      <h1 style="margin:10px 0;font-size:25px">Scientific Career Guidance, Cyber-Psychology &amp; Inclusive Skill Launchpad</h1>
+      <p style="color:#cbd5e1;max-width:760px;margin:0 auto 16px;font-size:14px">
+        Combining <b>5D Psychometric Career Counseling</b>, <b>Zero-Coding AI &amp; Cyber Skills</b>, <b>Safe Emotional Listening</b>, and <b>100% Visual ISL Support</b> for students, job-seekers, and institutions worldwide.
+      </p>
+      <a href="#psychometric" class="btn teal">🧠 Free 5D Career Test</a>
+      <button class="btn gold" onclick="openModal('freeCert')">🎓 Free Certificate Course</button>
+      <a href="dhh-youth-cyber-shield.html" class="btn dark">🤟 Free ISL Deaf Module ↗</a>
     </section>
 
-    <h2 id="courses" style="color:#14b8a6;font-size:18px;margin-bottom:10px">01 • Skill Certificate Courses (Class 1 Free Demo)</h2>
+    <!-- 01. 5D PSYCHOMETRIC CAREER ASSESSMENT & COUNSELING -->
+    <h2 id="psychometric" style="color:#14b8a6;font-size:18px;margin-bottom:10px">01 • 5-Dimensional Career Profiler &amp; Expert Counseling (CCI Certified)</h2>
     <div class="grid">
-      <div class="card">
-        <span style="color:#fbbf24;font-size:11px;font-weight:bold">6 WEEKS + MSME INTERNSHIP • ₹499</span>
-        <h3>Practical Ethical Hacking</h3>
-        <p style="color:#94a3b8;font-size:13px">Non-coding OSINT, phishing defense, and 5 real Proof-of-Work projects.</p>
-        <a href="upi://pay?pa=7489933842@ybl&pn=K%20NEHA%20RANI&am=499&cu=INR&tn=EthicalHacking" class="btn teal">Enroll UPI (₹499)</a>
-      </div>
-      <div class="card">
-        <span style="color:#fbbf24;font-size:11px;font-weight:bold">6 WEEKS + AUDIT KIT • ₹399</span>
-        <h3>Applied Cyber-Psychology</h3>
-        <p style="color:#94a3b8;font-size:13px">Digital arrest scam defense and local shop cyber-hygiene auditing.</p>
-        <a href="upi://pay?pa=7489933842@ybl&pn=K%20NEHA%20RANI&am=399&cu=INR&tn=CyberPsychology" class="btn teal">Enroll UPI (₹399)</a>
-      </div>
-      <div class="card">
-        <span style="color:#22c55e;font-size:11px;font-weight:bold">100% FREE • ZERO AUDIO / ISL</span>
-        <h3>DHH Visual Cyber Shield</h3>
-        <p style="color:#94a3b8;font-size:13px">Color-coded threat training and ISL glosses for Deaf &amp; Hard-of-Hearing youth.</p>
-        <a href="dhh-youth-cyber-shield.html" class="btn gold">Start Free Module ↗</a>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <h3 style="color:#14b8a6;margin-top:0">🧠 Career Profiler &amp; Student ID</h3>
-        <input id="uName" placeholder="Your Full Name">
-        <select id="uRole">
-          <option value="Cyber Forensics & OSINT">Interest: Investigation &amp; Tech</option>
-          <option value="Cyber-Psychology & Counseling">Interest: Helping People &amp; Teaching</option>
-          <option value="Cyber Hygiene Consultant">Interest: Business &amp; Auditing</option>
+      <div class="card" style="border-color:#14b8a6">
+        <span class="badge" style="background:rgba(20,184,166,0.16);color:#5eead4">FREE SCIENTIFIC ASSESSMENT</span>
+        <h3>🧠 5D Career &amp; Skill Blueprint</h3>
+        <input id="uName" placeholder="Student / Candidate Full Name *">
+        <select id="qStage">
+          <option value="10th/12th Student">Stage: Class 10th / 12th Student</option>
+          <option value="College / UG / PG Fresher">Stage: College Student / Fresher</option>
+          <option value="Career Switcher / Homemaker">Stage: Job Seeker / Career Restart</option>
         </select>
-        <label style="font-size:11.5px;color:#cbd5e1;display:block;margin:6px 0"><input type="checkbox" id="c1" style="width:auto"> Informed Consent: Educational guidance only.</label>
-        <button class="btn teal" onclick="if(!document.getElementById('c1').checked){alert('Tick consent first');return;}let n=document.getElementById('uName').value||'Learner',r=document.getElementById('uRole').value;document.getElementById('idRes').innerText='ID: THFI-2026-'+Math.floor(1000+Math.random()*9000)+' | '+n+' | Best Track: '+r;">Get ID &amp; Track</button>
-        <div id="idRes" style="margin-top:8px;color:#fbbf24;font-weight:bold;font-size:12.5px"></div>
+        <select id="qInterest">
+          <option value="Audit">Strength: Checking details, gadgets &amp; solving puzzles</option>
+          <option value="Empathy">Strength: Listening to people, teaching &amp; psychology</option>
+          <option value="Leader">Strength: Speaking, leading workshops &amp; business</option>
+        </select>
+        <label style="font-size:11px;color:#cbd5e1;display:block;margin:6px 0"><input type="checkbox" id="c1" style="width:auto"> Informed Consent: Educational career guidance only.</label>
+        <button class="btn teal" style="width:100%" onclick="generateCareerReport()">Generate Career Report &amp; Student ID</button>
+        <div id="idRes" style="margin-top:10px;padding:10px;background:#162038;border-radius:8px;font-size:12.5px;display:none"></div>
       </div>
 
       <div class="card">
-        <h3 style="color:#fbbf24;margin-top:0">🤝 1-on-1 Counseling &amp; UPI Gateway</h3>
-        <p style="color:#94a3b8;font-size:13px">CCI Certified Career &amp; Crisis Guidance by <b>K NEHA RANI</b>. Emergency: <b>112 / Tele-MANAS 14416</b>.</p>
-        <p style="font-size:13px">UPI ID: <b style="color:#14b8a6">7489933842@ybl</b></p>
-        <a href="upi://pay?pa=7489933842@ybl&pn=K%20NEHA%20RANI&am=799&cu=INR&tn=Counseling" class="btn gold">Book Session (₹799)</a>
-        <button class="btn teal" onclick="navigator.clipboard.writeText('7489933842@ybl');alert('Copied: 7489933842@ybl')">Copy UPI</button>
+        <span class="badge" style="background:rgba(245,158,11,0.18);color:#fcd34d">1-ON-1 PERSONAL MENTORSHIP</span>
+        <h3>🤝 Career, Stream &amp; Crisis Counseling</h3>
+        <p style="color:#cbd5e1;font-size:13px">
+          Led by <b>K NEHA RANI</b> — Clinical Psychology PG, CCI Certified Career Counsellor (<code>CN/CCI/7852643</code>), Certified Cyber Warrior &amp; former Mahila Thana Counseling Intern.
+        </p>
+        <ul style="font-size:12.5px;color:#94a3b8;margin:8px 0 12px 18px">
+          <li>Subject/Stream Selection &amp; Career Roadmap (₹799 / $25)</li>
+          <li>Fresher Self-Doubt, Exam Stress &amp; Cyber-Trauma Support (₹999)</li>
+        </ul>
+        <button class="btn gold" onclick="openEnroll('1-on-1 Career & Psychology Counseling (₹799 / $25)', '799')">Book 1-on-1 Session</button>
+        <button class="btn dark" onclick="navigator.clipboard.writeText('7489933842@ybl');alert('UPI Copied: 7489933842@ybl')">📋 Copy UPI</button>
       </div>
     </div>
 
-    <h2 style="color:#14b8a6;font-size:18px;margin-bottom:10px">02 • Research Insights &amp; Workshop Booking</h2>
+    <!-- 02. FLAGSHIP JOB-READY SKILL PROGRAM -->
+    <h2 id="flagship" style="color:#fbbf24;font-size:18px;margin-bottom:10px">02 • Job-Ready Skill Program (Limited to First 20 Founding Seats)</h2>
+    <div class="card" style="border:2px solid #fbbf24;margin-bottom:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div>
+          <span class="badge" style="background:#fbbf24;color:#070b14">3 MONTHS + 1-MONTH MSME INTERNSHIP</span>
+          <h3 style="font-size:20px;margin:4px 0">Certified AI Safety, Cyber-Resilience &amp; Digital Career Specialist</h3>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;color:#94a3b8">Regular Fee: <del>₹15,000</del> / <del>$299 USD</del></div>
+          <div style="font-size:22px;font-weight:800;color:#22c55e">₹8,000 <span style="font-size:13px;color:#fbbf24">(or $149 Global)</span></div>
+          <div style="font-size:11.5px;color:#5eead4;font-weight:bold">🔥 Only 20 Founding Seats • Easy ₹4,000 × 2 Installments</div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px;margin-bottom:10px">
+        <div style="background:#162038;padding:12px;border-radius:10px">
+          <strong style="color:#14b8a6">✅ Eligibility (कौन कर सकता है?):</strong>
+          <p style="font-size:13px;color:#cbd5e1;margin-top:4px">Minimum <b>10th or 12th Pass</b> (any stream). No coding or UG/PG degree required. Hindi, English &amp; 100% Visual ISL accessible.</p>
+        </div>
+        <div style="background:#162038;padding:12px;border-radius:10px">
+          <strong style="color:#fbbf24">🌟 Key Benefits (मुख्य फायदे):</strong>
+          <p style="font-size:13px;color:#cbd5e1;margin-top:4px">Zero-coding AI &amp; OSINT forensics, scam psychology, 5 live projects, and official <b>MSME (Udyam) Skill &amp; Internship Certificate</b>.</p>
+        </div>
+        <div style="background:#162038;padding:12px;border-radius:10px">
+          <strong style="color:#22c55e">💼 Where It Works (कहाँ काम आएगा?):</strong>
+          <p style="font-size:13px;color:#cbd5e1;margin-top:4px">Earn <b>₹500–₹1,500/audit</b> as a Local Shop Cyber-Hygiene Auditor, School/NGO Trainer, or Junior Cyber Support Executive.</p>
+        </div>
+      </div>
+
+      <button class="btn dark" onclick="openModal('flagshipSyllabus')">📖 View 4-Module Syllabus</button>
+      <button class="btn gold" onclick="openEnroll('Founding Batch: AI & Cyber Specialist (₹8,000 / $149)', '8000')">🚀 Reserve 1 of 20 Seats (Free Demo / UPI)</button>
+      <button class="btn teal" onclick="openModal('freeCert')">🎓 Try 100% Free Certificate Course First</button>
+    </div>
+
+    <!-- 03. SAFE LISTENING SANCTUARY & ZERO-AUDIO ISL SUPPORT -->
+    <h2 id="sanctuary" style="color:#d8b4fe;font-size:18px;margin-bottom:10px">03 • Safe Listening Sanctuary (Stress Relief) &amp; Silent ISL Support</h2>
     <div class="grid">
-      <div class="card">
-        <h4>Why Audio Warnings Fail Deaf Youth</h4>
-        <button class="btn teal" onclick="let a=this.nextElementSibling;a.style.display=a.style.display==='block'?'none':'block'">Read Article ▾</button>
-        <div class="ans">Visual-first color taxonomy and ISL glosses enable Deaf citizens to spot scams without audio dependency, aligned with UN CRPD Article 21.</div>
-      </div>
-      <div class="card">
-        <h4>Digital Arrest Scam Psychology</h4>
-        <button class="btn teal" onclick="let a=this.nextElementSibling;a.style.display=a.style.display==='block'?'none':'block'">Read Article ▾</button>
-        <div class="ans">Scammers use fake police authority and panic to block rational thinking. Always pause, disconnect, and verify on 1930 or cybercrime.gov.in.</div>
-      </div>
-      <div class="card">
-        <h4>Invite K NEHA RANI for Workshop</h4>
-        <p style="color:#94a3b8;font-size:13px">Available for Schools, DHH Institutes &amp; Colleges.</p>
-        <a href="mailto:Nakyneha@gmail.com" class="btn gold">📩 Email Invitation</a>
-      </div>
-    </div>
-  </div>
-
-  <button onclick="let b=document.getElementById('bot');b.style.display=b.style.display==='block'?'none':'block'" style="position:fixed;bottom:16px;right:16px;z-index:999;background:#14b8a6;color:#070b14;font-weight:bold;border:none;padding:12px 16px;border-radius:99px;cursor:pointer">💬 Ask Help Me</button>
-  <div id="bot" style="display:none;position:fixed;bottom:68px;right:16px;width:280px;background:#0f172a;border:1px solid #14b8a6;border-radius:12px;padding:12px;z-index:999">
-    <strong style="color:#14b8a6;font-size:13px">🤖 THFI AI Voice Helper</strong>
-    <div id="bOut" style="font-size:12px;background:#162038;padding:8px;border-radius:8px;margin:8px 0;color:#e2e8f0">Ask about Courses, UPI, ISL, or Counseling!</div>
-    <input id="bIn" placeholder="Type question..." style="width:66%;padding:6px">
-    <button onclick="let q=document.getElementById('bIn').value.toLowerCase(),r='Email Nakyneha@gmail.com or pay via UPI 7489933842@ybl for Courses (₹399/₹499) & Counseling (₹799).';if(q.includes('isl')||q.includes('deaf'))r='Click Start Free Module for our 100% Free ISL Deaf Cyber Shield.';document.getElementById('bOut').innerText=r;try{window.speechSynthesis.speak(new SpeechSynthesisUtterance(r));}catch(e){}" class="btn gold" style="padding:6px 10px">Ask</button>
-  </div>
-
-  <footer>
-    © 2026 <b>THE HUMAN FIREWALL INITIATIVE</b> • Founded by <b>K NEHA RANI</b> • Durg–Bhilai, India • Nakyneha@gmail.com
-  </footer>
-  <!-- SMART ENROLLMENT & BOOKING POPUP WINDOW -->
-<div id="enrollModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:10000;align-items:center;justify-content:center;padding:16px">
-  <div style="background:#0f172a;border:2px solid #14b8a6;border-radius:16px;max-width:420px;width:100%;padding:20px;color:#f8fafc;position:relative">
-    <span onclick="document.getElementById('enrollModal').style.display='none'" style="position:absolute;top:12px;right:16px;cursor:pointer;font-size:18px;color:#94a3b8">✕</span>
-    <span style="background:#162038;color:#fbbf24;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:bold">MSME VERIFIED ENROLLMENT</span>
-    <h3 id="mTitle" style="color:#14b8a6;margin:10px 0 6px">Course Enrollment</h3>
-    <p id="mDesc" style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px"></p>
-    <input id="mStuName" placeholder="Enter Your Full Name *" style="width:93%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #334155;background:#162038;color:#fff">
-    <input id="mStuContact" placeholder="Your WhatsApp Number or Email *" style="width:93%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #334155;background:#162038;color:#fff">
-    <select id="mMode" style="width:98%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #334155;background:#162038;color:#fff">
-      <option value="Free Demo Class">Option 1: Book Class 1 FREE Demo First</option>
-      <option value="Full Course / Session (UPI)">Option 2: Direct Enrollment / Session via UPI</option>
-    </select>
-    <div style="background:#162038;padding:10px;border-radius:8px;margin:10px 0;font-size:12px;text-align:center;border:1px dashed #fbbf24">
-      Official UPI ID: <b style="color:#fbbf24">7489933842@ybl</b> (K NEHA RANI)<br>
-      <button onclick="navigator.clipboard.writeText('7489933842@ybl');alert('UPI Copied: 7489933842@ybl')" style="margin-top:6px;padding:5px 12px;background:#fbbf24;color:#070b14;font-weight:bold;border:none;border-radius:6px;cursor:pointer">📋 Copy UPI ID</button>
-      <a id="mUpiLink" href="#" style="margin-left:6px;display:inline-block;padding:5px 12px;background:#14b8a6;color:#070b14;font-weight:bold;border-radius:6px;text-decoration:none">Pay via UPI App</a>
-    </div>
-    <button onclick="submitEnrollForm()" style="width:100%;padding:11px;background:linear-gradient(135deg,#14b8a6,#3b82f6);color:#fff;font-weight:bold;border:none;border-radius:8px;cursor:pointer">✅ Confirm &amp; Send Registration</button>
-  </div>
-</div>
-
-<script>
-const courseDetails = {
-  '499': { title: 'Practical Ethical Hacking (₹499)', desc: '6 Weeks Live/Recorded + Non-Coding OSINT + Phishing Defense + 5 Proof-of-Work Projects + 1-Month MSME Internship Certificate.', amt: '499' },
-  '399': { title: 'Applied Cyber-Psychology (₹399)', desc: '6 Weeks + Digital Arrest Scam Defense + Local Shop Cyber-Hygiene Audit Kit (Earn ₹500-₹1500/audit) + MSME Certificate.', amt: '399' },
-  '799': { title: '1-on-1 Career & Crisis Counseling (₹799)', desc: '45-Min Confidential Session with K NEHA RANI (CCI Certified Career Counsellor & Clinical Psychology PG).', amt: '799' }
-};
-
-document.querySelectorAll('a[href^="upi://"]').forEach(btn => {
-  btn.onclick = function(e) {
-    e.preventDefault();
-    const href = this.getAttribute('href');
-    const key = href.includes('499') ? '499' : (href.includes('399') ? '399' : '799');
-    const info = courseDetails[key];
-    document.getElementById('mTitle').innerText = info.title;
-    document.getElementById('mDesc').innerText = info.desc;
-    document.getElementById('mUpiLink').href = 'upi://pay?pa=7489933842@ybl&pn=K%20NEHA%20RANI&am=' + info.amt + '&cu=INR';
-    document.getElementById('enrollModal').style.display = 'flex';
-  };
-});
-
-function submitEnrollForm() {
-  const name = document.getElementById('mStuName').value.trim();
-  const contact = document.getElementById('mStuContact').value.trim();
-  if (!name || !contact) { alert('Please enter your Name and WhatsApp/Email first.'); return; }
-  const title = document.getElementById('mTitle').innerText;
-  const mode = document.getElementById('mMode').value;
-  const id = 'THFI-2026-' + Math.floor(1000 + Math.random()*9000);
-  alert('Registration Ready! Your ID: ' + id + '. Click OK to send confirmation to K NEHA RANI.');
-  window.location.href = 'mailto:Nakyneha@https://gmail.com' + encodeURIComponent('New Registration: ' + title) + '&body=' + encodeURIComponent('Student Name: ' + name + '\nContact: ' + contact + '\nProgram: ' + title + '\nChoice: ' + mode + '\nGenerated ID: ' + id);
-  document.getElementById('enrollModal').style.display = 'none';
-}
-</script>
-<!-- PROTOTYPE: SAFE LISTENING SPACE (STRESS RELIEF) + SILENT SANCTUARY (DEAF/ISL SUPPORT) -->
-<section style="max-width:1100px;margin:26px auto;padding:22px;background:#0f172a;border:2px solid #a855f7;border-radius:18px;color:#f8fafc;font-family:sans-serif">
-  <div style="text-align:center;margin-bottom:16px">
-    <span style="background:rgba(168,85,247,0.18);color:#d8b4fe;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:bold">EMPATHY &amp; INCLUSION PROTOTYPE • K NEHA RANI</span>
-    <h2 style="color:#f8fafc;margin:8px 0 4px;font-size:21px">🤍 Safe Listening Sanctuary &amp; Visual ISL Support</h2>
-    <p style="color:#cbd5e1;font-size:13.5px;max-width:720px;margin:0 auto">Whether you are carrying silent stress and need someone to truly listen without judgment, or you are Deaf/Hard-of-Hearing seeking 100% visual Sign Language support—you are heard here.</p>
-  </div>
-
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px">
-    <!-- Left: Stress Relief & Safe Listening -->
-    <div style="background:#162038;padding:18px;border-radius:14px;border:1px solid #334155">
-      <h3 style="color:#d8b4fe;margin-top:0">🌿 Feeling Overwhelmed? Let Me Listen</h3>
-      <p style="font-size:13px;color:#cbd5e1">Take a 30-second calm breath first, or share what is weighing on your heart for a confidential 1-on-1 listening session with <b>K NEHA RANI</b>:</p>
-      <div id="breathBox" style="background:#0f172a;padding:12px;border-radius:10px;text-align:center;margin:10px 0;border:1px solid #a855f7">
-        <div id="breathText" style="font-weight:bold;color:#5eead4;font-size:14px">Ready to pause &amp; breathe?</div>
-        <button onclick="startCalmBreath()" style="margin-top:8px;padding:7px 14px;background:#a855f7;color:#fff;font-weight:bold;border:none;border-radius:8px;cursor:pointer;font-size:12px">▶ Start 20s Calm Breathing</button>
-      </div>
-      <textarea id="heartNote" rows="2" placeholder="Write safely here (optional) — What's on your mind?" style="width:94%;padding:8px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:12.5px"></textarea>
-      <label style="font-size:11px;color:#94a3b8;display:block;margin:6px 0"><input type="checkbox" id="safeConsent" style="width:auto"> Confidential Listening Consent (For acute emergencies, call <b>14416 Tele-MANAS</b> or <b>112</b>).</label>
-      <button onclick="sendHeartNote()" style="width:100%;padding:10px;background:#14b8a6;color:#070b14;font-weight:bold;border:none;border-radius:8px;cursor:pointer">🤍 Request Safe Listening Session</button>
-    </div>
-
-    <!-- Right: Zero-Audio Visual ISL Companion -->
-    <div style="background:#162038;padding:18px;border-radius:14px;border:1px solid #fbbf24">
-      <span style="background:#fbbf24;color:#070b14;padding:3px 9px;border-radius:6px;font-size:10.5px;font-weight:bold">100% ZERO-AUDIO • INDIAN SIGN LANGUAGE (ISL)</span>
-      <h3 style="color:#fbbf24;margin:8px 0 6px">🤟 Silent Sanctuary for Deaf &amp; Hard-of-Hearing</h3>
-      <p style="font-size:13px;color:#cbd5e1">No phone calls required. Tap how you feel or what help you need to connect via <b>ISL Video Call or Text Chat</b>:</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
-        <button onclick="selectDHH('😰 Stress / Loneliness Support (ISL)')" style="padding:10px;background:#0f172a;border:1px solid #a855f7;color:#fff;border-radius:8px;cursor:pointer;font-size:12px">😰 Stress / Need Support</button>
-        <button onclick="selectDHH('🚨 Cyber Scam / Blackmail Help (ISL)')" style="padding:10px;background:#0f172a;border:1px solid #ef4444;color:#fff;border-radius:8px;cursor:pointer;font-size:12px">🚨 Online Scam / Fear</button>
-        <button onclick="selectDHH('🎓 Career & Job Guidance (ISL)')" style="padding:10px;background:#0f172a;border:1px solid #14b8a6;color:#fff;border-radius:8px;cursor:pointer;font-size:12px">🎓 Career &amp; Skills</button>
-        <button onclick="selectDHH('🤟 Learn ISL Cyber Safety')" style="padding:10px;background:#0f172a;border:1px solid #fbbf24;color:#fff;border-radius:8px;cursor:pointer;font-size:12px">🤟 Free ISL Safety Course</button>
-      </div>
-      <div id="dhhStatus" style="font-size:12px;color:#5eead4;font-weight:bold;min-height:20px"></div>
-    </div>
-  </div>
-</section>
-
-<script>
-function startCalmBreath() {
-  const el = document.getElementById('breathText');
-  el.innerText = '🌬️ Breathe IN slowly (4 seconds)...';
-  setTimeout(() => { el.innerText = '⏸️ HOLD gently (4 seconds)...'; }, 4000);
-  setTimeout(() => { el.innerText = '🍃 Breathe OUT slowly (6 seconds)...'; }, 8000);
-  setTimeout(() => { el.innerText = '✨ You are safe. Take one step at a time.'; }, 14000);
-}
-
-function sendHeartNote() {
-  if (!document.getElementById('safeConsent').checked) {
-    alert('Please tick the Confidential Listening Consent box first.');
-    return;
-  }
-  const note = document.getElementById('heartNote').value.trim() || 'Requesting a confidential Safe Listening session.';
-  window.location.href = 'mailto:Nakyneha@https://gmail.com' + encodeURIComponent('Confidential Safe Listening Request') + '&body=' + encodeURIComponent('Message for K NEHA RANI:\n\n' + note + '\n\nPreferred Mode: Audio / Chat / ISL Video');
-}
-
-function selectDHH(topic) {
-  const st = document.getElementById('dhhStatus');
-  if (topic.includes('Free ISL Safety')) {
-    window.open('dhh-youth-cyber-shield.html', '_blank');
-    return;
-  }
-  st.innerHTML = '✅ Selected: ' + topic + ' — <a href="mailto:Nakyneha@https://gmail.com' + encodeURIComponent('ISL Video/Text Support: ' + topic) + '" style="color:#fbbf24">Tap here to book ISL Video/Chat Session ➔</a>';
-}
-</script>
-
-</body>
-</html>
+      <div class="card" style="border-color:#a855f7">
+        <span class="badge" style="background:rgba(168,85,247,0.18);color:#d8b4fe">UNJUDGED LISTENING SPACE</span>
+        <h3>🤍 Feeling Stressed? Let Me Listen</h3>

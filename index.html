@@ -1078,5 +1078,26 @@ ${org}`;
       window.location.href = `mailto:Nakyneha@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
   </script>
+  <section style="max-width:1100px;margin:24px auto;padding:20px;background:#0f172a;border:1px solid #14b8a6;border-radius:16px;color:#f8fafc;font-family:sans-serif">
+  <h2 style="color:#14b8a6;margin-top:0">🌐 Global Cyber News & Founder ID Hub (Dec 2026)</h2>
+  <p style="font-size:14px;color:#94a3b8"><b>Live Threat Alert:</b> AI-driven server exploits, fake job-assignment malware & Digital Arrest scams are rising globally. Always verify on <b>cybercrime.gov.in</b> or dial <b>1930</b>.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px">
+    <div style="background:#162038;padding:14px;border-radius:12px;border:1px solid #243252">
+      <strong style="color:#fbbf24">🪪 Founder & Auto Student ID</strong><br><br>
+      <input type="file" accept="image/*" onchange="document.getElementById('pImg').src=URL.createObjectURL(this.files[0])" style="font-size:12px;margin-bottom:8px"><br>
+      <img id="pImg" src="founder.jpg" alt="K NEHA RANI" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #14b8a6"><br>
+      <input id="sName" placeholder="Enter Name for Instant ID" style="width:90%;padding:8px;margin-top:8px;border-radius:6px;border:none">
+      <button onclick="document.getElementById('idOut').innerText='ID: THFI-2026-'+Math.floor(1000+Math.random()*9000)+' | '+document.getElementById('sName').value" style="margin-top:8px;padding:8px 12px;background:#14b8a6;color:#070b14;font-weight:bold;border:none;border-radius:6px">Generate ID</button>
+      <div id="idOut" style="margin-top:8px;color:#fbbf24;font-weight:bold;font-size:13px"></div>
+    </div>
+    <div style="background:#162038;padding:14px;border-radius:12px;border:1px solid #243252">
+      <strong style="color:#14b8a6">📋 Digital Informed Consent</strong><br>
+      <p style="font-size:12px;color:#cbd5e1">I agree to educational career/cyber guidance under MSME norms. Emergency helpline: <b>112 / Tele-MANAS 14416</b>.</p>
+      <label style="font-size:12px"><input type="checkbox" id="cBox"> I Give Informed Consent</label><br>
+      <button onclick="alert(document.getElementById('cBox').checked?'Consent Recorded! Proceed to Email/Booking.':'Please tick consent box first.')" style="margin-top:10px;padding:8px 12px;background:#fbbf24;color:#070b14;font-weight:bold;border:none;border-radius:6px">Verify Consent</button>
+    </div>
+  </div>
+</section>
+
 </body>
 </html>

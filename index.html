@@ -1308,6 +1308,31 @@ document.querySelectorAll('button').forEach(btn => {
   }
 });
 </script>
+<script>
+// Clean up duplicate bottom blocks, Prize Arena, and Gift Vault for a clean, high-converting layout
+(function() {
+  const hideTexts = [
+    'Play Cyber Drills, Win Bronze',
+    'Unlock Your Exclusive Personal Career & Security Gift',
+    'Global Cyber News & Founder ID Hub',
+    'Indian Sign Language (ISL) Visual Cyber Safety Course',
+    'THFI Smart Help Assistant',
+    '07 • OFFICIAL MSME PAYMENT & FOUNDER VAULT'
+  ];
+  document.querySelectorAll('section, div, h2, h3').forEach(el => {
+    const txt = (el.textContent || '').trim();
+    if (hideTexts.some(h => txt.startsWith(h))) {
+      let target = el.closest('section') || el;
+      if (target.id !== 'earningHub' && target.id !== 'thfiChatBox') {
+        target.style.display = 'none';
+      }
+      if (el.previousElementSibling && el.previousElementSibling.classList.contains('sec-head')) {
+        el.previousElementSibling.style.display = 'none';
+      }
+    }
+  });
+})();
+</script>
 
 </body>
 </html>

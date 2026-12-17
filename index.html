@@ -3,124 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE HUMAN FIREWALL INITIATIVE | K NEHA RANI — Global AI Safety, Cyber-Psychology & Inclusion Hub</title>
+  <title>K. Neha Rani | The Human Firewall Initiative</title>
   <style>
-    body { margin:0; background:#070b14; color:#f8fafc; font-family:'Segoe UI',system-ui,sans-serif; line-height:1.6; }
-    header { background:rgba(15,23,42,0.95); border-bottom:1px solid #1e293b; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; position:sticky; top:0; z-index:99; backdrop-filter:blur(10px); }
-    .brand { display:flex; align-items:center; gap:10px; }
-    .brand img { height:44px; border-radius:8px; }
-    .wrap { max-width:1120px; margin:0 auto; padding:22px 16px; }
-    .hero { background:radial-gradient(circle at top right,rgba(20,184,166,0.18),transparent 60%),#0f172a; border:1px solid #14b8a6; border-radius:18px; padding:32px 20px; text-align:center; margin-bottom:24px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-bottom:24px; }
-    .card { background:#0f172a; border:1px solid #243252; border-radius:14px; padding:18px; }
-    .btn { display:inline-block; padding:10px 15px; border-radius:8px; font-weight:bold; text-decoration:none; border:none; cursor:pointer; font-size:13px; margin:4px 2px; }
-    .teal { background:#14b8a6; color:#070b14; }
-    .gold { background:#fbbf24; color:#070b14; }
-    .red { background:#ef4444; color:#fff; }
-    .dark { background:#162038; color:#5eead4; border:1px solid #14b8a6; }
-    input, select, textarea { width:93%; padding:9px; margin:6px 0; border-radius:8px; border:1px solid #334155; background:#162038; color:#fff; font-size:13px; }
-    .badge { display:inline-block; padding:3px 10px; border-radius:99px; font-size:11px; font-weight:bold; margin-bottom:6px; }
-    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:10000; align-items:center; justify-content:center; padding:14px; overflow-y:auto; }
-    .mbox { background:#0f172a; border:2px solid #14b8a6; border-radius:16px; max-width:480px; width:100%; padding:20px; color:#f8fafc; position:relative; max-height:90vh; overflow-y:auto; }
-    footer { text-align:center; padding:22px; color:#94a3b8; font-size:12px; border-top:1px solid #1e293b; }
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    header {
+      position: sticky; top: 0; background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+      padding: 1rem 6%; display: flex; justify-content: space-between; align-items: center; z-index: 100;
+    }
+    .logo { font-weight: 700; font-size: 1.15rem; color: #fff; }
+    .logo span { color: var(--accent); }
+    nav a { margin-left: 1.5rem; color: var(--muted); font-size: 0.95rem; transition: 0.2s; }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      padding: 5rem 6% 4rem; max-width: 1100px; margin: auto; text-align: center;
+    }
+    .badge {
+      display: inline-block; background: rgba(56, 189, 248, 0.12); color: var(--accent);
+      padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.85rem; margin-bottom: 1rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.2; margin-bottom: 1rem; }
+    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 2rem; font-size: 1.05rem; }
+    .btn {
+      display: inline-block; background: var(--accent); color: #0b1120; font-weight: 600;
+      padding: 0.75rem 1.6rem; border-radius: 8px; transition: 0.2s; margin: 0.3rem;
+    }
+    .btn:hover { background: #7dd3fc; }
+    .btn-outline {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    section { padding: 4rem 6%; max-width: 1100px; margin: auto; }
+    h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .sub { color: var(--muted); margin-bottom: 2rem; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.6rem; transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card h3 { margin-bottom: 0.6rem; font-size: 1.2rem; color: #fff; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .contact-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 2rem; max-width: 600px; margin: auto;
+    }
+    input, textarea {
+      width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 8px;
+      border: 1px solid var(--border); background: #0b1120; color: var(--text);
+    }
+    button {
+      width: 100%; padding: 0.85rem; border: none; border-radius: 8px;
+      background: var(--accent); color: #0b1120; font-weight: 700; cursor: pointer; font-size: 1rem;
+    }
+    button:hover { background: #7dd3fc; }
+    footer {
+      text-align: center; padding: 2rem 6%; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.9rem; margin-top: 3rem;
+    }
+    @media (max-width: 640px) {
+      nav { display: none; }
+    }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="brand">
-      <img src="logo.png" alt="THFI Logo" onerror="this.style.display='none'">
-      <div>
-        <strong style="font-size:15px">THE HUMAN FIREWALL INITIATIVE</strong><br>
-        <span style="font-size:11px;color:#14b8a6">K NEHA RANI • MSME Registered • India &amp; Global</span>
-      </div>
-    </div>
-    <div>
-      <a href="#aboutMe" class="btn dark">👤 About Me</a>
-      <button class="btn red" onclick="openEmergency()">🚨 Scam Help (1930)</button>
-      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn gold">🔐 Owner</a>
-    </div>
+    <div class="logo">Human<span>Firewall</span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">Focus Areas</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <div class="wrap">
-    <!-- HERO -->
-    <section class="hero">
-      <span class="badge" style="background:#162038;color:#fbbf24">MSME REGISTERED • UN CRPD &amp; NIST ALIGNED • GLOBAL KEYNOTE &amp; ACADEMY</span>
-      <h1 style="margin:10px 0;font-size:26px">Human-Centric AI Safety, Cyber-Psychology &amp; Universal Accessibility</h1>
-      <p style="color:#cbd5e1;max-width:760px;margin:0 auto 16px;font-size:14px">
-        <i>"Machines don't get hacked first—people do."</i><br>
-        Empowering global organizations, Deaf &amp; Hard-of-Hearing (ISL) communities, and 10th/12th pass youth through behavioral cyber resilience, psychological guidance, and job-ready skill programs.
+  <div class="hero">
+    <div class="badge">Cybersecurity • Digital Psychology • Inclusive Resilience</div>
+    <h1>Building Safer Digital Minds with <span>The Human Firewall Initiative</span></h1>
+    <p>
+      Hi, I'm <strong>K. Neha Rani</strong> — Founder of The Human Firewall Initiative. 
+      Bridging cyber resilience, digital safety workshops, and psychological counselling to protect communities against modern social engineering.
+    </p>
+    <a href="#work" class="btn">Explore Workshops & Work</a>
+    <a href="#contact" class="btn btn-outline">Book a Session</a>
+  </div>
+
+  <section id="about">
+    <h2>About the Initiative</h2>
+    <p class="sub">Where human psychology meets cyber defense.</p>
+    <div class="card">
+      <p>
+        Most cyberattacks exploit human emotions—urgency, fear, and trust—before breaking any technical firewall. 
+        <strong>The Human Firewall Initiative</strong> empowers students, institutions, and underserved communities 
+        with practical scam-detection skills, cyber awareness, and psychological well-being support.
       </p>
-      <button class="btn teal" onclick="openModal('freeCert')">🎓 Free Certificate Course</button>
-      <a href="#flagship" class="btn gold">🚀 Job-Ready Program (₹10,000 / $149)</a>
-      <a href="mailto:Nakyneha@https://gmail.com" class="btn dark">🎤 Invite as Keynote Speaker</a>
-    </section>
+    </div>
+  </section>
 
-    <!-- ABOUT ME / FOUNDER AUTHORITY -->
-    <section id="aboutMe" class="card" style="border:2px solid #fbbf24;background:linear-gradient(135deg,#0f172a,#162038);margin-bottom:24px">
-      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
-        <div style="flex:0 0 120px;text-align:center;margin:0 auto">
-          <img src="founder.jpg" alt="K NEHA RANI" onerror="this.src='logo.png'" style="width:115px;height:115px;border-radius:50%;object-fit:cover;border:3px solid #fbbf24;background:#070b14">
-          <div style="margin-top:6px;background:#fbbf24;color:#070b14;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:99px">FOUNDER &amp; ARCHITECT</div>
-        </div>
-        <div style="flex:1;min-width:260px">
-          <span style="color:#14b8a6;font-size:11px;font-weight:bold;letter-spacing:1px">ABOUT ME • GLOBAL RESEARCHER, COUNSELLING PSYCHOLOGIST &amp; SPEAKER</span>
-          <h2 style="margin:4px 0 6px;font-size:21px;color:#fff">K NEHA RANI <span style="font-size:12.5px;color:#fbbf24;font-weight:normal">(Bhopal / Bhilai, India • Global Reach)</span></h2>
-          <p style="font-size:13.5px;color:#e2e8f0;margin-bottom:10px">
-            <b>K NEHA RANI</b> is the Founder of <b>THE HUMAN FIREWALL INITIATIVE (MSME Registered)</b>, working at the global intersection of <b>Counselling Psychology (PG in Clinical Psychology)</b>, <b>Cyber Forensics &amp; OSINT</b>, and <b>Sign Language (ISL) Accessibility</b>. Drawing from real-world crisis mediation at Police Station / Mahila Thana, she advises institutions, trains youth, and speaks on Cognitive Sovereignty and zero-audio digital safety.
-          </p>
-          <div style="display:flex;flex-wrap:wrap;gap:7px;font-size:11px;margin-bottom:12px">
-            <span style="background:#070b14;border:1px solid #14b8a6;padding:4px 9px;border-radius:7px;color:#5eead4">🧠 Counselling Psychologist (Clinical Psych PG)</span>
-            <span style="background:#070b14;border:1px solid #fbbf24;padding:4px 9px;border-radius:7px;color:#fde047">🎓 CCI Certified Career Counsellor (ID: CN/CCI/7852643)</span>
-            <span style="background:#070b14;border:1px solid #3b82f6;padding:4px 9px;border-radius:7px;color:#93c5fd">🛡️ Certified Cyber Warrior (ID: 56609047993443)</span>
-            <span style="background:#070b14;border:1px solid #a855f7;padding:4px 9px;border-radius:7px;color:#d8b4fe">🤟 Sign Language (ISL) &amp; Universal Accessibility</span>
-          </div>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn teal">🔗 LinkedIn Profile ↗</a>
-          <a href="mailto:Nakyneha@https://gmail.com" class="btn gold">📩 Book for Speaking / MoU</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 01. FREE PUBLIC CYBER-DEFENSE & CERTIFICATE -->
-    <h2 style="color:#14b8a6;font-size:18px;margin-bottom:10px">01 • Free Public Cyber-Defense Tools &amp; Instant Certificate</h2>
+  <section id="work">
+    <h2>Key Focus Areas</h2>
+    <p class="sub">Programs, training, and advisory services.</p>
     <div class="grid">
       <div class="card">
-        <span class="badge" style="background:rgba(20,184,166,0.16);color:#5eead4">FREE SAFETY SCANNER</span>
-        <h3>🔍 Suspicious Link &amp; Scam Checker</h3>
-        <p style="color:#94a3b8;font-size:13px">Paste any unknown WhatsApp/SMS link to check for phishing or .APK malware traps:</p>
-        <input id="scanUrl" placeholder="Paste link e.g. http://bank-kyc.apk">
-        <button class="btn teal" onclick="checkLinkSafety()">Scan Link</button>
-        <div id="scanRes" style="margin-top:8px;font-size:12.5px;font-weight:bold"></div>
+        <h3>Cyber Awareness Workshops</h3>
+        <p>Interactive college & community sessions on phishing, social engineering, and digital hygiene.</p>
       </div>
-
       <div class="card">
-        <span class="badge" style="background:rgba(34,197,94,0.18);color:#86efac">100% FREE CERTIFICATE</span>
-        <h3>🎓 Cyber Hygiene &amp; Scam Defense</h3>
-        <p style="color:#94a3b8;font-size:13px">Complete 3 short visual modules and send your signed certificate directly to your Gmail/Mobile.</p>
-        <button class="btn teal" onclick="openModal('freeCert')">Open Modules &amp; Get Certificate</button>
+        <h3>Digital & Psychological Counselling</h3>
+        <p>Guidance for online harassment stress, digital burnout, and career clarity.</p>
       </div>
-
       <div class="card">
-        <span class="badge" style="background:rgba(245,158,11,0.18);color:#fde047">100% ZERO-AUDIO • ISL</span>
-        <h3>🤟 Visual Cyber Shield (Deaf Youth)</h3>
-        <p style="color:#94a3b8;font-size:13px">Color-coded threat radar and Indian Sign Language visual safety module.</p>
-        <a href="dhh-youth-cyber-shield.html" class="btn gold">Launch ISL Module ↗</a>
+        <h3>Inclusive Cyber Resilience</h3>
+        <p>Accessible visual scam-detection modules and awareness programs designed for diverse learners.</p>
       </div>
     </div>
+  </section>
 
-    <!-- 02. FLAGSHIP SKILL PROGRAM -->
-    <h2 id="flagship" style="color:#fbbf24;font-size:18px;margin-bottom:10px">02 • Flagship Job-Ready Skill Program (10th/12th Pass to Global Pro)</h2>
-    <div class="card" style="border:2px solid #fbbf24;margin-bottom:24px">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-        <div>
-          <span class="badge" style="background:#fbbf24;color:#070b14">3 MONTHS + 1-MONTH MSME INTERNSHIP</span>
-          <h3 style="font-size:20px;margin:4px 0">Certified AI Safety, Cyber-Resilience &amp; Digital Career Specialist</h3>
-        </div>
-        <div style="text-align:right">
-          <div style="font-size:22px;font-weight:800;color:#22c55e">₹10,000 <span style="font-size:13px;color:#fbbf24">(or $149 USD Global)</span></div>
-          <div style="font-size:11.5px;color:#5eead4;font-weight:bold">Includes MSME Skill &amp; Internship Certificate</div>
-        </div>
+  <section id="credentials">
+    <h2>Background & Credentials</h2>
+    <p class="sub">Multidisciplinary expertise across cyber and behavioural sciences.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Cybersecurity & Forensics</h3>
+        <p>PG Certification in Cyber Security, Forensics, Cyber Crime & Cyber Law, paired with hands-on threat labs.</p>
       </div>
+      <div class="card">
+        <h3>Psychology & Counselling</h3>
+        <p>Postgraduate background in Clinical Psychology and PG Diploma in Psychological Guidance & Counselling.</p>
+      </div>
+    </div>
+  </section>
 
-      <div class="grid" style="margin-top:14px;margin-bottom:10px">
-        <div style="background:#162038;padding:12px;border-radius:10px">
-          <strong style="color:#14b8a6">✅ Eligibility:</strong>
+  <section id="contact">
+    <h2>Get in Touch</h2>
+    <p class="sub">Reach out for workshops, collaborations, or counselling inquiries.</p>
+    <div class="contact-box">
+      <form onsubmit="handleSubmit(event)">
+        <input type="text" id="name" placeholder="Your Name" required />
+        <input type="email" id="email" placeholder="Your Email" required />
+        <textarea id="message" rows="4" placeholder="How can we collaborate?" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <p id="status" style="margin-top: 1rem; color: var(--accent); text-align: center;"></p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 K. Neha Rani • The Human Firewall Initiative • Durg–Bhilai, India
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      document.getElementById('status').textContent =
+        "Thank you, " + name + "! Your message has been noted. You can also connect via LinkedIn or email.";
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>

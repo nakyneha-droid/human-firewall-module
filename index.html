@@ -5,206 +5,155 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>K. Neha Rani | The Human Firewall Initiative</title>
   <style>
-    :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --card-hover: #172033;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --green: #34d399;
-      --border: #1f2937;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    a { color: var(--accent); text-decoration: none; }
-
-    header {
-      position: sticky; top: 0; background: rgba(11, 17, 32, 0.94);
-      backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
-      padding: 1rem 6%; display: flex; justify-content: space-between; align-items: center; z-index: 100;
-    }
-    .logo { font-weight: 700; font-size: 1.15rem; color: #fff; }
-    .logo span { color: var(--accent); }
-    nav a { margin-left: 1.3rem; color: var(--muted); font-size: 0.92rem; transition: 0.2s; }
-    nav a:hover { color: var(--accent); }
-
-    .hero { padding: 4.5rem 6% 3.5rem; max-width: 1100px; margin: auto; text-align: center; }
-    .badge {
-      display: inline-block; background: rgba(56, 189, 248, 0.12); color: var(--accent);
-      padding: 0.35rem 0.95rem; border-radius: 999px; font-size: 0.85rem; margin-bottom: 1rem;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-    .hero h1 { font-size: clamp(1.9rem, 4vw, 3.1rem); line-height: 1.2; margin-bottom: 1rem; }
-    .hero h1 span { color: var(--accent); }
-    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 2rem; font-size: 1.05rem; }
-
-    .btn {
-      display: inline-block; background: var(--accent); color: #0b1120; font-weight: 700;
-      padding: 0.75rem 1.5rem; border-radius: 8px; transition: 0.2s; margin: 0.3rem; cursor: pointer; border: none;
-    }
-    .btn:hover { background: #7dd3fc; }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-
-    section { padding: 3.5rem 6%; max-width: 1100px; margin: auto; }
-    h2 { font-size: 1.75rem; margin-bottom: 0.35rem; }
-    .sub { color: var(--muted); margin-bottom: 1.8rem; font-size: 0.98rem; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 1.5rem; cursor: pointer; transition: transform 0.2s, border-color 0.2s, background 0.2s;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .card:hover { transform: translateY(-4px); border-color: var(--accent); background: var(--card-hover); }
-    .tag {
-      display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
-      color: var(--accent); background: rgba(56, 189, 248, 0.12); padding: 0.2rem 0.6rem;
-      border-radius: 6px; margin-bottom: 0.7rem; width: fit-content;
-    }
-    .card h3 { font-size: 1.15rem; color: #fff; margin-bottom: 0.5rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
-    .card-footer {
-      display: flex; justify-content: space-between; align-items: center;
-      border-top: 1px solid var(--border); padding-top: 0.8rem; font-size: 0.88rem;
-    }
-    .price { color: var(--green); font-weight: 700; }
-    .tap-hint { color: var(--accent); font-weight: 600; }
-
-    /* Modal Popup */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
-      display: none; justify-content: center; align-items: center; padding: 1rem; z-index: 200;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--card); border: 1px solid var(--accent); border-radius: 14px;
-      max-width: 560px; width: 100%; padding: 1.8rem; max-height: 90vh; overflow-y: auto; position: relative;
-    }
-    .close-btn {
-      position: absolute; top: 1rem; right: 1.1rem; background: transparent; border: none;
-      color: var(--muted); font-size: 1.5rem; cursor: pointer;
-    }
-    .close-btn:hover { color: #fff; }
-    .modal h3 { font-size: 1.4rem; margin-bottom: 0.4rem; color: #fff; }
-    .modal-meta { color: var(--green); font-weight: 700; margin-bottom: 1rem; font-size: 0.95rem; }
-    .detail-block { margin-bottom: 1rem; }
-    .detail-block h4 { font-size: 0.9rem; color: var(--accent); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .detail-block ul { padding-left: 1.2rem; color: var(--text); font-size: 0.93rem; }
-    .detail-block p { color: var(--text); font-size: 0.93rem; }
-
-    .contact-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 1.8rem; max-width: 600px; margin: auto;
-    }
-    input, textarea, select {
-      width: 100%; padding: 0.8rem; margin-bottom: 0.9rem; border-radius: 8px;
-      border: 1px solid var(--border); background: #0b1120; color: var(--text);
-    }
-    footer {
-      text-align: center; padding: 2rem 6%; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.88rem; margin-top: 2.5rem;
-    }
-    @media (max-width: 640px) { nav { display: none; } }
+    :root { --bg:#0b1120; --card:#111827; --card2:#161f33; --txt:#f3f4f6; --mut:#9ca3af; --acc:#38bdf8; --grn:#34d399; --amb:#fbbf24; --bdr:#1f2937; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,sans-serif; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--txt); line-height:1.55; }
+    header { position:sticky; top:0; background:#0b1120f5; border-bottom:1px solid var(--bdr); padding:0.85rem 5%; display:flex; justify-content:space-between; align-items:center; z-index:50; }
+    .logo { font-weight:700; font-size:1.15rem; } .logo span { color:var(--acc); }
+    nav a { color:var(--mut); margin-left:1rem; text-decoration:none; font-size:0.9rem; font-weight:600; }
+    nav a:hover { color:var(--acc); }
+    .btn { background:var(--acc); color:#0b1120; border:none; padding:0.62rem 1.2rem; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.9rem; text-decoration:none; display:inline-block; }
+    .btn-grn { background:var(--grn); color:#064e3b; }
+    .btn-amb { background:var(--amb); color:#451a03; }
+    .btn-out { background:transparent; color:var(--txt); border:1px solid var(--bdr); }
+    section, .hero { max-width:1080px; margin:auto; padding:2.8rem 5%; }
+    .hero { text-align:center; padding-top:3.4rem; }
+    .hero h1 { font-size:clamp(1.8rem,4vw,2.8rem); margin:0.7rem 0; } .hero h1 span { color:var(--acc); }
+    .hero p { color:var(--mut); max-width:680px; margin:0 auto 1.4rem; }
+    h2 { font-size:1.6rem; margin-bottom:0.3rem; }
+    .sub { color:var(--mut); margin-bottom:1.4rem; font-size:0.94rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.2rem; }
+    .card { background:var(--card); border:1px solid var(--bdr); border-radius:12px; padding:1.3rem; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; transition:0.2s; }
+    .card:hover { border-color:var(--acc); transform:translateY(-3px); }
+    .tag { font-size:0.73rem; font-weight:700; color:var(--acc); background:#38bdf822; padding:0.2rem 0.55rem; border-radius:5px; width:fit-content; margin-bottom:0.55rem; }
+    .tag.free { color:var(--grn); background:#34d39922; }
+    .tag.isl { color:var(--amb); background:#fbbf2422; }
+    .price { color:var(--grn); font-weight:700; }
+    .foot-row { display:flex; justify-content:space-between; border-top:1px solid var(--bdr); padding-top:0.7rem; margin-top:0.9rem; font-size:0.88rem; }
+    .box { background:var(--card); border:1px solid var(--bdr); border-radius:12px; padding:1.5rem; max-width:680px; margin:auto; }
+    input, select, textarea { width:100%; padding:0.75rem; margin-bottom:0.8rem; border-radius:8px; border:1px solid var(--bdr); background:var(--bg); color:var(--txt); font-size:0.92rem; }
+    .modal-bg { position:fixed; inset:0; background:#000c; display:none; justify-content:center; align-items:center; padding:1rem; z-index:100; }
+    .modal-bg.open { display:flex; }
+    .modal { background:var(--card); border:1px solid var(--acc); border-radius:12px; max-width:540px; width:100%; padding:1.5rem; max-height:88vh; overflow-y:auto; position:relative; }
+    .close { position:absolute; top:0.7rem; right:1rem; background:none; border:none; color:var(--mut); font-size:1.6rem; cursor:pointer; }
+    .prog-bg { background:var(--bg); height:13px; border-radius:99px; overflow:hidden; margin:0.4rem 0 1.1rem; border:1px solid var(--bdr); }
+    .prog-fill { height:100%; background:linear-gradient(90deg,var(--acc),var(--grn)); width:0%; transition:0.3s; }
+    .mod-card { background:var(--bg); border:1px solid var(--bdr); border-radius:9px; padding:0.95rem; margin-bottom:0.8rem; }
+    .mod-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; }
+    .q-panel { background:var(--card2); border:1px solid var(--bdr); border-radius:8px; padding:0.85rem; margin-top:0.75rem; display:none; }
+    .q-panel.open { display:block; }
+    .q-item { margin-bottom:0.75rem; font-size:0.9rem; }
+    .q-item label { display:block; color:var(--mut); margin-top:0.2rem; cursor:pointer; }
+    .cert { background:#fff; color:#0f172a; border:7px double #0284c7; padding:1.6rem; border-radius:8px; text-align:center; margin-top:1.2rem; }
+    footer { text-align:center; padding:1.8rem; color:var(--mut); border-top:1px solid var(--bdr); font-size:0.85rem; margin-top:2rem; }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="logo">Human<span>Firewall</span></div>
-    <nav>
-      <a href="#programs">Programs</a>
-      <a href="#about">About</a>
-      <a href="#contact">Enroll / Book</a>
-    </nav>
-  </header>
+<header>
+  <div class="logo">Human<span>Firewall</span></div>
+  <nav>
+    <a href="#programs">Courses</a>
+    <a href="#enroll">Enroll</a>
+    <a href="#portal">Portal</a>
+    <a href="#counselling">Counselling & ISL</a>
+  </nav>
+</header>
 
-  <div class="hero">
-    <div class="badge">MSME Registered Initiative • Cyber Psychology & Digital Resilience</div>
-    <h1>Building Safer Digital Minds with <span>The Human Firewall Initiative</span></h1>
-    <p>
-      Founded by <strong>K. Neha Rani</strong> — Bridging behavioural psychology, cyber forensics, and inclusive digital safety through focused workshops, skill training, and research internships.
-    </p>
-    <a href="#programs" class="btn">Explore Programs</a>
-    <a href="#contact" class="btn btn-outline">Enroll / Book Workshop</a>
+<div class="hero">
+  <div class="tag">MSME Registered • K. Neha Rani</div>
+  <h1>Cyber Psychology, <span>Skill Courses</span> & Inclusive Counselling</h1>
+  <p>Free Demo se start karein, 40-Hour Certification complete karein, All-Modules PDF padhein, har class ka MCQ Exam dein aur Certificate payein.</p>
+  <a href="#programs" class="btn">Explore Courses</a>
+  <a href="#portal" class="btn btn-out">Student Login</a>
+  <a href="#counselling" class="btn btn-amb">Counselling / ISL</a>
+</div>
+
+<section id="programs">
+  <h2>Courses, Free Demo, Internship & Workshops</h2>
+  <p class="sub">Kisi bhi card par tap karein — Fee, Modules, Eligibility aur Benefits open honge.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="enroll">
+  <h2>Enroll & Generate Student ID</h2>
+  <p class="sub">Enroll karte hi aapki Student Enrollment ID generate hogi.</p>
+  <div class="box">
+    <form onsubmit="enrollUser(event)">
+      <input id="eName" placeholder="Student Full Name" required />
+      <input id="eEmail" type="email" placeholder="Email Address" required />
+      <input id="ePhone" placeholder="WhatsApp Number" required />
+      <select id="eProg"></select>
+      <button class="btn" style="width:100%;">Complete Enrollment & Get ID</button>
+    </form>
+    <div id="enrollResult" style="margin-top:0.9rem;color:var(--grn);font-weight:600;"></div>
+  </div>
+</section>
+
+<section id="portal">
+  <h2>Student Portal & Progress Tracker</h2>
+  <p class="sub">Apni ID se login karein — kahan tak pahuche (Progress %), All-Modules PDF, Class MCQ Exam aur Certificate dekhein.</p>
+  <div class="box" id="loginBox">
+    <input id="loginId" placeholder="Enter Student ID (Demo: HFI-DEMO-01)" />
+    <button class="btn" style="width:100%;" onclick="loginStudent()">Login to Dashboard</button>
   </div>
 
-  <section id="programs">
-    <h2>Core Programs</h2>
-    <p class="sub">Kisi bhi card par tap karein — Fee, Eligibility, Syllabus aur Benefits dekhne ke liye.</p>
-    <div class="grid" id="programGrid"></div>
-  </section>
-
-  <section id="about">
-    <h2>About K. Neha Rani & The Initiative</h2>
-    <p class="sub">Where human psychology meets practical cyber defense.</p>
-    <div class="card" style="cursor: default;">
-      <p style="margin-bottom: 0.8rem;">
-        <strong>The Human Firewall Initiative</strong> (MSME Registered, Durg–Bhilai) addresses the human side of cybersecurity. Modern cyber frauds—like Digital Arrest, phishing, and social engineering—target human emotions before technical systems.
-      </p>
-      <p style="margin-bottom: 0;">
-        Led by <strong>K. Neha Rani</strong> (Postgraduate in Clinical Psychology, PG Diploma in Guidance & Counselling, and Cyber Security & Forensics practitioner), the initiative delivers practical training, inclusive visual safety awareness, and psychological resilience programs.
-      </p>
+  <div class="box" id="dashBox" style="display:none;max-width:840px;">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.7rem;">
+      <div>
+        <h3 id="dName"></h3>
+        <p id="dCourse" style="color:var(--acc);font-size:0.9rem;"></p>
+        <p id="dStage" style="color:var(--amb);font-size:0.86rem;margin-top:0.2rem;"></p>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="btn btn-grn" onclick="downloadAllPDF()">Download All-Modules PDF</button>
+        <button class="btn btn-out" onclick="logoutStudent()">Logout</button>
+      </div>
     </div>
-  </section>
-
-  <section id="contact">
-    <h2>Enroll or Book a Workshop</h2>
-    <p class="sub">Form fill karein — aapka application seedha email par ready ho jayega.</p>
-    <div class="contact-box">
-      <form onsubmit="handleSubmit(event)">
-        <input type="text" id="name" placeholder="Your Full Name" required />
-        <input type="email" id="email" placeholder="Your Email Address" required />
-        <input type="tel" id="phone" placeholder="Your WhatsApp / Contact Number" required />
-        <select id="selectedProgram">
-          <option value="Campus & Institutional Human Firewall Workshop (₹4,999 / Batch)">Campus & Institutional Workshop (₹4,999 / Batch)</option>
-          <option value="Cyber Psychology & Social Engineering Course (₹1,499)">Cyber Psychology & Social Engineering Course (₹1,499)</option>
-          <option value="Cyber Awareness & Research Internship (Free / Merit)">Cyber Awareness & Research Internship (Free / Merit)</option>
-        </select>
-        <textarea id="message" rows="3" placeholder="College/Organization Name or Your Query" required></textarea>
-        <button type="submit" class="btn" style="width: 100%;">Send Application via Email</button>
-      </form>
-      <p id="status" style="margin-top: 1rem; color: var(--green); text-align: center; font-weight: 600;"></p>
+    <p style="margin-top:1rem;font-size:0.88rem;">Progress: <strong id="dPct" style="color:var(--grn);">0%</strong></p>
+    <div class="prog-bg"><div class="prog-fill" id="dBar"></div></div>
+    <div id="modList"></div>
+    <div style="margin-top:1.2rem;border-top:1px solid var(--bdr);padding-top:1rem;">
+      <h4 style="color:var(--acc);margin-bottom:0.5rem;">Final Certification Exam (Pass: 70%)</h4>
+      <div id="finalArea"></div>
     </div>
-  </section>
+    <div id="certArea"></div>
+  </div>
+</section>
 
-  <footer>
-    © 2026 K. Neha Rani • The Human Firewall Initiative (MSME Registered) • Durg–Bhilai, Chhattisgarh
-  </footer>
-
-  <!-- Detail Modal -->
-  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
-    <div class="modal" onclick="event.stopPropagation()">
-      <button class="close-btn" onclick="closeModal()">&times;</button>
-      <div class="tag" id="mType"></div>
-      <h3 id="mTitle"></h3>
-      <div class="modal-meta" id="mMeta"></div>
-
-      <div class="detail-block">
-        <h4>Eligibility</h4>
-        <p id="mEligibility"></p>
+<section id="counselling">
+  <h2>Psychological, Career & ISL Counselling</h2>
+  <p class="sub">Apni zaroorat batayein — Online/Offline Counselling aur <strong>Indian Sign Language (ISL)</strong> support available hai.</p>
+  <div class="grid" style="margin-bottom:1.4rem;">
+    <div class="card" style="cursor:default;">
+      <div>
+        <div class="tag">1-on-1 Confidential</div>
+        <h3>Psychological & Cyber Scam Stress</h3>
+        <p style="color:var(--mut);font-size:0.9rem;">Online fraud trauma, cyberbullying anxiety, emotional resilience aur student career guidance.</p>
       </div>
-      <div class="detail-block">
-        <h4>What You Will Learn / Deliverables</h4>
-        <ul id="mModules"></ul>
+    </div>
+    <div class="card" style="cursor:default;border-color:#fbbf2466;">
+      <div>
+        <div class="tag isl">Accessible • Indian Sign Language</div>
+        <h3>Indian Sign Language (ISL) Counselling</h3>
+        <p style="color:var(--mut);font-size:0.9rem;">Deaf aur Hard-of-Hearing individuals ke liye <strong>Indian Sign Language (ISL)</strong> mein psychological, career aur cyber safety guidance.</p>
       </div>
-      <div class="detail-block">
-        <h4>Key Benefits</h4>
-        <ul id="mBenefits"></ul>
-      </div>
-
-      <button class="btn" style="width: 100%; margin-top: 0.5rem;" onclick="applyFromModal()">Apply / Book Now</button>
     </div>
   </div>
 
-  <script>
-    const programs = [
-      {
-        badge: "Institutional Workshop • 2–3 Hours",
-        title: "Campus & Institutional Human Firewall Workshop",
-        price: "₹4,999 / Batch",
-        duration: "2–3 Hours (Offline Durg–Bhilai / Online Pan-India)",
-        eligibility: "Schools, Colleges, Coaching Institutes, NGOs, and Corporate Teams.",
-        modules: [
+  <div class="box">
+    <form onsubmit="sendCounselling(event)">
+      <input id="cName" placeholder="Your Full Name" required />
+      <input id="cContact" placeholder="WhatsApp Number or Email" required />
+      <select id="cType">
+        <option value="Psychological & Emotional Well-being Counselling">Psychological & Emotional Well-being Counselling</option>
+        <option value="Cyber Fraud / Online Harassment Stress Support">Cyber Fraud / Online Harassment Stress Support</option>
+        <option value="Career & Academic Guidance Counselling">Career & Academic Guidance Counselling</option>
+        <option value="Indian Sign Language (ISL) Counselling Session">Indian Sign Language (ISL) Counselling Session</option>
+      </select>
+      <select id="cMode">
+        <option value="Video Call (ISL / Spoken)">Preferred Mode: Video Call (ISL / Spoken)</option>
+        <option value="Text / Chat Guidance">Preferred Mode: Text / Chat Guidance</option>
+        <option value="In-Person (Durg-Bhilai)">Preferred Mode: In-Person (Durg–Bhilai)</option>
+      </select>

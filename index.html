@@ -120,5 +120,60 @@
   <footer>
     © 2026 <b>THE HUMAN FIREWALL INITIATIVE</b> • Founded by <b>K NEHA RANI</b> • Durg–Bhilai, India • Nakyneha@gmail.com
   </footer>
+  <!-- SMART ENROLLMENT & BOOKING POPUP WINDOW -->
+<div id="enrollModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:10000;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#0f172a;border:2px solid #14b8a6;border-radius:16px;max-width:420px;width:100%;padding:20px;color:#f8fafc;position:relative">
+    <span onclick="document.getElementById('enrollModal').style.display='none'" style="position:absolute;top:12px;right:16px;cursor:pointer;font-size:18px;color:#94a3b8">✕</span>
+    <span style="background:#162038;color:#fbbf24;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:bold">MSME VERIFIED ENROLLMENT</span>
+    <h3 id="mTitle" style="color:#14b8a6;margin:10px 0 6px">Course Enrollment</h3>
+    <p id="mDesc" style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px"></p>
+    <input id="mStuName" placeholder="Enter Your Full Name *" style="width:93%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #334155;background:#162038;color:#fff">
+    <input id="mStuContact" placeholder="Your WhatsApp Number or Email *" style="width:93%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #334155;background:#162038;color:#fff">
+    <select id="mMode" style="width:98%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #334155;background:#162038;color:#fff">
+      <option value="Free Demo Class">Option 1: Book Class 1 FREE Demo First</option>
+      <option value="Full Course / Session (UPI)">Option 2: Direct Enrollment / Session via UPI</option>
+    </select>
+    <div style="background:#162038;padding:10px;border-radius:8px;margin:10px 0;font-size:12px;text-align:center;border:1px dashed #fbbf24">
+      Official UPI ID: <b style="color:#fbbf24">7489933842@ybl</b> (K NEHA RANI)<br>
+      <button onclick="navigator.clipboard.writeText('7489933842@ybl');alert('UPI Copied: 7489933842@ybl')" style="margin-top:6px;padding:5px 12px;background:#fbbf24;color:#070b14;font-weight:bold;border:none;border-radius:6px;cursor:pointer">📋 Copy UPI ID</button>
+      <a id="mUpiLink" href="#" style="margin-left:6px;display:inline-block;padding:5px 12px;background:#14b8a6;color:#070b14;font-weight:bold;border-radius:6px;text-decoration:none">Pay via UPI App</a>
+    </div>
+    <button onclick="submitEnrollForm()" style="width:100%;padding:11px;background:linear-gradient(135deg,#14b8a6,#3b82f6);color:#fff;font-weight:bold;border:none;border-radius:8px;cursor:pointer">✅ Confirm &amp; Send Registration</button>
+  </div>
+</div>
+
+<script>
+const courseDetails = {
+  '499': { title: 'Practical Ethical Hacking (₹499)', desc: '6 Weeks Live/Recorded + Non-Coding OSINT + Phishing Defense + 5 Proof-of-Work Projects + 1-Month MSME Internship Certificate.', amt: '499' },
+  '399': { title: 'Applied Cyber-Psychology (₹399)', desc: '6 Weeks + Digital Arrest Scam Defense + Local Shop Cyber-Hygiene Audit Kit (Earn ₹500-₹1500/audit) + MSME Certificate.', amt: '399' },
+  '799': { title: '1-on-1 Career & Crisis Counseling (₹799)', desc: '45-Min Confidential Session with K NEHA RANI (CCI Certified Career Counsellor & Clinical Psychology PG).', amt: '799' }
+};
+
+document.querySelectorAll('a[href^="upi://"]').forEach(btn => {
+  btn.onclick = function(e) {
+    e.preventDefault();
+    const href = this.getAttribute('href');
+    const key = href.includes('499') ? '499' : (href.includes('399') ? '399' : '799');
+    const info = courseDetails[key];
+    document.getElementById('mTitle').innerText = info.title;
+    document.getElementById('mDesc').innerText = info.desc;
+    document.getElementById('mUpiLink').href = 'upi://pay?pa=7489933842@ybl&pn=K%20NEHA%20RANI&am=' + info.amt + '&cu=INR';
+    document.getElementById('enrollModal').style.display = 'flex';
+  };
+});
+
+function submitEnrollForm() {
+  const name = document.getElementById('mStuName').value.trim();
+  const contact = document.getElementById('mStuContact').value.trim();
+  if (!name || !contact) { alert('Please enter your Name and WhatsApp/Email first.'); return; }
+  const title = document.getElementById('mTitle').innerText;
+  const mode = document.getElementById('mMode').value;
+  const id = 'THFI-2026-' + Math.floor(1000 + Math.random()*9000);
+  alert('Registration Ready! Your ID: ' + id + '. Click OK to send confirmation to K NEHA RANI.');
+  window.location.href = 'mailto:Nakyneha@https://gmail.com' + encodeURIComponent('New Registration: ' + title) + '&body=' + encodeURIComponent('Student Name: ' + name + '\nContact: ' + contact + '\nProgram: ' + title + '\nChoice: ' + mode + '\nGenerated ID: ' + id);
+  document.getElementById('enrollModal').style.display = 'none';
+}
+</script>
+
 </body>
 </html>

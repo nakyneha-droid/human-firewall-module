@@ -174,6 +174,71 @@ function submitEnrollForm() {
   document.getElementById('enrollModal').style.display = 'none';
 }
 </script>
+<!-- PROTOTYPE: SAFE LISTENING SPACE (STRESS RELIEF) + SILENT SANCTUARY (DEAF/ISL SUPPORT) -->
+<section style="max-width:1100px;margin:26px auto;padding:22px;background:#0f172a;border:2px solid #a855f7;border-radius:18px;color:#f8fafc;font-family:sans-serif">
+  <div style="text-align:center;margin-bottom:16px">
+    <span style="background:rgba(168,85,247,0.18);color:#d8b4fe;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:bold">EMPATHY &amp; INCLUSION PROTOTYPE • K NEHA RANI</span>
+    <h2 style="color:#f8fafc;margin:8px 0 4px;font-size:21px">🤍 Safe Listening Sanctuary &amp; Visual ISL Support</h2>
+    <p style="color:#cbd5e1;font-size:13.5px;max-width:720px;margin:0 auto">Whether you are carrying silent stress and need someone to truly listen without judgment, or you are Deaf/Hard-of-Hearing seeking 100% visual Sign Language support—you are heard here.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px">
+    <!-- Left: Stress Relief & Safe Listening -->
+    <div style="background:#162038;padding:18px;border-radius:14px;border:1px solid #334155">
+      <h3 style="color:#d8b4fe;margin-top:0">🌿 Feeling Overwhelmed? Let Me Listen</h3>
+      <p style="font-size:13px;color:#cbd5e1">Take a 30-second calm breath first, or share what is weighing on your heart for a confidential 1-on-1 listening session with <b>K NEHA RANI</b>:</p>
+      <div id="breathBox" style="background:#0f172a;padding:12px;border-radius:10px;text-align:center;margin:10px 0;border:1px solid #a855f7">
+        <div id="breathText" style="font-weight:bold;color:#5eead4;font-size:14px">Ready to pause &amp; breathe?</div>
+        <button onclick="startCalmBreath()" style="margin-top:8px;padding:7px 14px;background:#a855f7;color:#fff;font-weight:bold;border:none;border-radius:8px;cursor:pointer;font-size:12px">▶ Start 20s Calm Breathing</button>
+      </div>
+      <textarea id="heartNote" rows="2" placeholder="Write safely here (optional) — What's on your mind?" style="width:94%;padding:8px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:12.5px"></textarea>
+      <label style="font-size:11px;color:#94a3b8;display:block;margin:6px 0"><input type="checkbox" id="safeConsent" style="width:auto"> Confidential Listening Consent (For acute emergencies, call <b>14416 Tele-MANAS</b> or <b>112</b>).</label>
+      <button onclick="sendHeartNote()" style="width:100%;padding:10px;background:#14b8a6;color:#070b14;font-weight:bold;border:none;border-radius:8px;cursor:pointer">🤍 Request Safe Listening Session</button>
+    </div>
+
+    <!-- Right: Zero-Audio Visual ISL Companion -->
+    <div style="background:#162038;padding:18px;border-radius:14px;border:1px solid #fbbf24">
+      <span style="background:#fbbf24;color:#070b14;padding:3px 9px;border-radius:6px;font-size:10.5px;font-weight:bold">100% ZERO-AUDIO • INDIAN SIGN LANGUAGE (ISL)</span>
+      <h3 style="color:#fbbf24;margin:8px 0 6px">🤟 Silent Sanctuary for Deaf &amp; Hard-of-Hearing</h3>
+      <p style="font-size:13px;color:#cbd5e1">No phone calls required. Tap how you feel or what help you need to connect via <b>ISL Video Call or Text Chat</b>:</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
+        <button onclick="selectDHH('😰 Stress / Loneliness Support (ISL)')" style="padding:10px;background:#0f172a;border:1px solid #a855f7;color:#fff;border-radius:8px;cursor:pointer;font-size:12px">😰 Stress / Need Support</button>
+        <button onclick="selectDHH('🚨 Cyber Scam / Blackmail Help (ISL)')" style="padding:10px;background:#0f172a;border:1px solid #ef4444;color:#fff;border-radius:8px;cursor:pointer;font-size:12px">🚨 Online Scam / Fear</button>
+        <button onclick="selectDHH('🎓 Career & Job Guidance (ISL)')" style="padding:10px;background:#0f172a;border:1px solid #14b8a6;color:#fff;border-radius:8px;cursor:pointer;font-size:12px">🎓 Career &amp; Skills</button>
+        <button onclick="selectDHH('🤟 Learn ISL Cyber Safety')" style="padding:10px;background:#0f172a;border:1px solid #fbbf24;color:#fff;border-radius:8px;cursor:pointer;font-size:12px">🤟 Free ISL Safety Course</button>
+      </div>
+      <div id="dhhStatus" style="font-size:12px;color:#5eead4;font-weight:bold;min-height:20px"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+function startCalmBreath() {
+  const el = document.getElementById('breathText');
+  el.innerText = '🌬️ Breathe IN slowly (4 seconds)...';
+  setTimeout(() => { el.innerText = '⏸️ HOLD gently (4 seconds)...'; }, 4000);
+  setTimeout(() => { el.innerText = '🍃 Breathe OUT slowly (6 seconds)...'; }, 8000);
+  setTimeout(() => { el.innerText = '✨ You are safe. Take one step at a time.'; }, 14000);
+}
+
+function sendHeartNote() {
+  if (!document.getElementById('safeConsent').checked) {
+    alert('Please tick the Confidential Listening Consent box first.');
+    return;
+  }
+  const note = document.getElementById('heartNote').value.trim() || 'Requesting a confidential Safe Listening session.';
+  window.location.href = 'mailto:Nakyneha@https://gmail.com' + encodeURIComponent('Confidential Safe Listening Request') + '&body=' + encodeURIComponent('Message for K NEHA RANI:\n\n' + note + '\n\nPreferred Mode: Audio / Chat / ISL Video');
+}
+
+function selectDHH(topic) {
+  const st = document.getElementById('dhhStatus');
+  if (topic.includes('Free ISL Safety')) {
+    window.open('dhh-youth-cyber-shield.html', '_blank');
+    return;
+  }
+  st.innerHTML = '✅ Selected: ' + topic + ' — <a href="mailto:Nakyneha@https://gmail.com' + encodeURIComponent('ISL Video/Text Support: ' + topic) + '" style="color:#fbbf24">Tap here to book ISL Video/Chat Session ➔</a>';
+}
+</script>
 
 </body>
 </html>

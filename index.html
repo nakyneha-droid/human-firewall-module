@@ -3,169 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>K. Neha Rani | The Human Firewall Initiative (MSME Registered)</title>
+  <title>K. Neha Rani | The Human Firewall Initiative</title>
   <style>
-    :root {
-      --bg: #070d19;
-      --card: #101827;
-      --card2: #172236;
-      --txt: #f3f4f6;
-      --mut: #9ca3af;
-      --acc: #38bdf8;
-      --grn: #34d399;
-      --amb: #fbbf24;
-      --bdr: #1e293b;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--txt); line-height: 1.6; user-select: none; -webkit-user-select: none; }
-    input, textarea, select { user-select: text; -webkit-user-select: text; }
-
-    /* Top MSME Trust Bar */
-    .trust-bar {
-      background: linear-gradient(90deg, #0284c7, #0369a1);
-      color: #fff; text-align: center; font-size: 0.78rem; font-weight: 600;
-      padding: 0.35rem 4%; letter-spacing: 0.03em;
-    }
-
-    /* Header & 3-Line Hamburger Menu */
-    header {
-      position: sticky; top: 0; background: rgba(7, 13, 25, 0.96);
-      border-bottom: 1px solid var(--bdr); padding: 0.85rem 5%;
-      display: flex; justify-content: space-between; align-items: center; z-index: 90;
-    }
-    .logo { font-weight: 800; font-size: 1.15rem; color: #fff; cursor: pointer; }
-    .logo span { color: var(--acc); }
-    .menu-btn {
-      background: var(--card2); color: #fff; border: 1px solid var(--bdr);
-      padding: 0.45rem 0.85rem; border-radius: 8px; font-size: 1.25rem; cursor: pointer;
-      display: flex; align-items: center; gap: 0.45rem;
-    }
-    .menu-btn span { font-size: 0.85rem; font-weight: 600; color: var(--acc); }
-
-    /* Slide-Out Right Drawer */
-    .drawer-bg {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
-      display: none; justify-content: flex-end; z-index: 120;
-    }
-    .drawer-bg.open { display: flex; }
-    .drawer {
-      background: var(--card); border-left: 1px solid var(--acc); width: 285px; max-width: 85vw;
-      height: 100%; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.55rem; overflow-y: auto;
-    }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; border-bottom: 1px solid var(--bdr); padding-bottom: 0.6rem; }
-    .nav-item {
-      background: var(--bg); color: var(--txt); border: 1px solid var(--bdr);
-      padding: 0.72rem 0.95rem; border-radius: 8px; text-align: left; font-size: 0.92rem;
-      font-weight: 600; cursor: pointer; transition: 0.2s;
-    }
-    .nav-item:hover, .nav-item.active { border-color: var(--acc); color: var(--acc); background: var(--card2); }
-
-    /* Page Views */
-    .page-view { display: none; max-width: 1100px; margin: auto; padding: 2.2rem 5% 3rem; animation: fadeIn 0.25s ease; }
-    .page-view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    .btn {
-      background: var(--acc); color: #070d19; border: none; padding: 0.65rem 1.25rem;
-      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem; display: inline-block; text-decoration: none;
-    }
-    .btn-grn { background: var(--grn); color: #064e3b; }
-    .btn-amb { background: var(--amb); color: #451a03; }
-    .btn-out { background: transparent; color: var(--txt); border: 1px solid var(--bdr); }
-
-    .hero { text-align: center; padding: 2rem 0 2.5rem; }
-    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.85rem); margin: 0.7rem 0; line-height: 1.2; }
-    .hero h1 span { color: var(--acc); }
-    .hero p { color: var(--mut); max-width: 710px; margin: 0 auto 1.5rem; }
-
-    /* AdSense / Sponsor Revenue Slot */
-    .ad-slot {
-      background: rgba(56, 189, 248, 0.06); border: 1px dashed rgba(56, 189, 248, 0.35);
-      border-radius: 10px; padding: 0.9rem 1.2rem; text-align: center; margin: 1.5rem 0;
-      font-size: 0.84rem; color: var(--mut);
-    }
-
-    h2 { font-size: 1.65rem; margin-bottom: 0.3rem; }
-    .sub { color: var(--mut); margin-bottom: 1.4rem; font-size: 0.93rem; }
-
-    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.3rem; }
-    .tab { background: var(--card); color: var(--mut); border: 1px solid var(--bdr); padding: 0.45rem 1rem; border-radius: 99px; cursor: pointer; font-size: 0.84rem; font-weight: 600; }
-    .tab.active, .tab:hover { background: var(--acc); color: #070d19; border-color: var(--acc); }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
-    .card {
-      background: var(--card); border: 1px solid var(--bdr); border-radius: 12px;
-      padding: 1.3rem; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s;
-    }
-    .card:hover { border-color: var(--acc); transform: translateY(-3px); }
-    .tag { font-size: 0.73rem; font-weight: 700; color: var(--acc); background: rgba(56, 189, 248, 0.14); padding: 0.22rem 0.6rem; border-radius: 5px; width: fit-content; margin-bottom: 0.55rem; }
-    .tag.free { color: var(--grn); background: rgba(52, 211, 153, 0.16); }
-    .tag.isl { color: var(--amb); background: rgba(251, 191, 36, 0.16); }
-    .price { color: var(--grn); font-weight: 700; font-size: 0.96rem; }
-    .foot-row { display: flex; justify-content: space-between; border-top: 1px solid var(--bdr); padding-top: 0.7rem; margin-top: 0.9rem; font-size: 0.86rem; }
-
-    /* Tables */
-    .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--bdr); border-radius: 12px; margin-bottom: 1.5rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid var(--bdr); }
-    th { background: var(--card2); color: var(--acc); font-weight: 700; }
-
-    /* Boxes & Forms */
-    .box { background: var(--card); border: 1px solid var(--bdr); border-radius: 12px; padding: 1.5rem; max-width: 720px; margin: auto; }
-    input, select, textarea { width: 100%; padding: 0.75rem; margin-bottom: 0.8rem; border-radius: 8px; border: 1px solid var(--bdr); background: var(--bg); color: var(--txt); font-size: 0.92rem; }
-    .upi-card { background: var(--card2); border: 1px solid var(--grn); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
-
-    /* Modal */
-    .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); display: none; justify-content: center; align-items: center; padding: 1rem; z-index: 150; }
-    .modal-bg.open { display: flex; }
-    .modal { background: var(--card); border: 1px solid var(--acc); border-radius: 12px; max-width: 550px; width: 100%; padding: 1.5rem; max-height: 88vh; overflow-y: auto; position: relative; }
-    .close { position: absolute; top: 0.7rem; right: 1rem; background: none; border: none; color: var(--mut); font-size: 1.6rem; cursor: pointer; }
-
-    /* Portal & Quiz */
-    .prog-bg { background: var(--bg); height: 13px; border-radius: 99px; overflow: hidden; margin: 0.45rem 0 1.1rem; border: 1px solid var(--bdr); }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--acc), var(--grn)); width: 0%; transition: 0.3s; }
-    .mod-card { background: var(--bg); border: 1px solid var(--bdr); border-radius: 9px; padding: 0.95rem; margin-bottom: 0.75rem; }
-    .mod-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-    .q-panel { background: var(--card2); border: 1px solid var(--bdr); border-radius: 8px; padding: 0.85rem; margin-top: 0.75rem; display: none; }
-    .q-panel.open { display: block; }
-    .q-item { margin-bottom: 0.75rem; font-size: 0.9rem; }
-    .q-item label { display: block; color: var(--mut); margin-top: 0.2rem; cursor: pointer; }
-    .cert { background: #fff; color: #0f172a; border: 7px double #0284c7; padding: 1.5rem; border-radius: 8px; text-align: center; margin-top: 1.1rem; }
-
-    /* Floating AI Help Widget */
-    .ai-fab {
-      position: fixed; bottom: 1.2rem; right: 1.2rem; background: linear-gradient(135deg, var(--acc), var(--grn));
-      color: #070d19; border: none; padding: 0.75rem 1.15rem; border-radius: 99px; font-weight: 800;
-      cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); z-index: 110; font-size: 0.9rem;
-    }
-    .ai-box {
-      position: fixed; bottom: 4.6rem; right: 1.2rem; width: 330px; max-width: 90vw;
-      background: var(--card); border: 1px solid var(--acc); border-radius: 12px;
-      display: none; flex-direction: column; overflow: hidden; z-index: 110; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-    }
-    .ai-box.open { display: flex; }
-    .ai-head { background: var(--card2); padding: 0.75rem 1rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--bdr); }
-    .ai-msgs { height: 240px; overflow-y: auto; padding: 0.85rem; font-size: 0.86rem; display: flex; flex-direction: column; gap: 0.6rem; }
-    .msg-bot { background: var(--card2); padding: 0.6rem 0.8rem; border-radius: 8px; border-left: 3px solid var(--acc); }
-    .msg-usr { background: rgba(56, 189, 248, 0.18); padding: 0.6rem 0.8rem; border-radius: 8px; align-self: flex-end; }
-    .ai-in { display: flex; border-top: 1px solid var(--bdr); }
-    .ai-in input { margin: 0; border: none; border-radius: 0; flex: 1; }
-    .ai-in button { border-radius: 0; }
-
-    footer { text-align: center; padding: 1.8rem 5%; color: var(--mut); border-top: 1px solid var(--bdr); font-size: 0.84rem; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #0b1120; color: #f3f4f6; line-height: 1.6; }
+    header { position: sticky; top: 0; background: #0b1120f5; border-bottom: 1px solid #1f2937; padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 50; }
+    .logo { font-weight: 700; font-size: 1.1rem; } .logo span { color: #38bdf8; }
+    nav a { color: #9ca3af; margin-left: 14px; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    nav a:hover { color: #38bdf8; }
+    .btn { background: #38bdf8; color: #0b1120; border: none; padding: 11px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; font-size: 0.92rem; }
+    .btn-amb { background: #fbbf24; color: #451a03; }
+    .btn-out { background: transparent; color: #f3f4f6; border: 1px solid #374151; }
+    section, .hero { max-width: 1050px; margin: auto; padding: 44px 5%; }
+    .hero { text-align: center; padding-top: 56px; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin: 10px 0; } .hero h1 span { color: #38bdf8; }
+    .hero p { color: #9ca3af; max-width: 680px; margin: 0 auto 22px; }
+    h2 { font-size: 1.55rem; margin-bottom: 6px; }
+    .sub { color: #9ca3af; margin-bottom: 22px; font-size: 0.94rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 20px; }
+    .tag { display: inline-block; font-size: 0.74rem; font-weight: 700; color: #38bdf8; background: #38bdf822; padding: 3px 9px; border-radius: 5px; margin-bottom: 8px; }
+    .tag.isl { color: #fbbf24; background: #fbbf2422; }
+    details { margin-top: 12px; border-top: 1px solid #1f2937; padding-top: 10px; }
+    summary { cursor: pointer; color: #38bdf8; font-weight: 600; font-size: 0.9rem; }
+    .box { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 24px; max-width: 680px; margin: auto; }
+    input, select, textarea { width: 100%; padding: 11px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #374151; background: #0b1120; color: #f3f4f6; font-size: 0.93rem; }
+    .consent-box { background: #0b1120; border: 1px solid #374151; padding: 12px; border-radius: 8px; margin-bottom: 14px; font-size: 0.85rem; color: #d1d5db; }
+    .consent-box label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+    .consent-box input { width: auto; margin-top: 4px; }
+    footer { text-align: center; padding: 26px; color: #9ca3af; border-top: 1px solid #1f2937; font-size: 0.85rem; }
   </style>
 </head>
-<body oncontextmenu="return false;">
-
-<div class="trust-bar">
-  Udyam / MSME Registered Enterprise • Durg–Bhilai, Chhattisgarh, India • Protected Intellectual Property
-</div>
+<body>
 
 <header>
-  <div class="logo" onclick="openPage('home')">Human<span>Firewall</span></div>
-  <button class="menu-btn" onclick="toggleDrawer()">
-    <span>Menu</span> &#9776;
-  </button>
+  <div class="logo">Human<span>Firewall</span></div>
+  <nav>
+    <a href="#research">Research</a>
+    <a href="#workshops">Workshops</a>
+    <a href="#counselling">Counselling & ISL</a>
+    <a href="#contact">Book / Contact</a>
+  </nav>
 </header>
 
-<!-- RIGHT SIDE 3-LINE NAVIGATION DRAWER -->
+<div class="hero">
+  <div class="tag">MSME Registered • K. Neha Rani • Durg–Bhilai, India</div>
+  <h1>Cyber Resilience, <span>Research</span> & Inclusive Counselling</h1>
+  <p>Bridging human psychology, cyber forensics, original research whitepapers, institutional workshops, and Indian Sign Language (ISL) accessible guidance.</p>
+  <a href="#research" class="btn">Read Research & Papers</a>
+  <a href="#workshops" class="btn btn-out">Workshops & Training</a>
+  <a href="#contact" class="btn btn-amb">Book Session / Contact</a>
+</div>
+
+<section id="research">
+  <h2>Research Papers & Policy Whitepapers</h2>
+  <p class="sub">Original work on cyber psychology, social engineering, and inclusive digital safety.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="tag">Research Paper • Cyber Psychology</div>
+      <h3>Human Vulnerability & Social Engineering</h3>
+      <p style="color:#9ca3af;font-size:0.9rem;margin-top:6px;">Behavioral analysis of urgency, fear, and authority triggers in modern digital frauds.</p>
+      <details>
+        <summary>View Abstract & Details</summary>
+        <p style="font-size:0.87rem;color:#d1d5db;margin-top:8px;">Explores how cognitive biases bypass technical firewalls and presents a preventive human-centric defense framework for students and institutions.</p>
+      </details>
+    </div>
+    <div class="card">
+      <div class="tag isl">Whitepaper • Inclusive Resilience</div>
+      <h3>Cyber Safety for Deaf & Hard-of-Hearing Communities</h3>
+      <p style="color:#9ca3af;font-size:0.9rem;margin-top:6px;">Visual-first scam detection modules and Indian Sign Language (ISL) accessibility frameworks.</p>
+      <details>
+        <summary>View Abstract & Details</summary>
+        <p style="font-size:0.87rem;color:#d1d5db;margin-top:8px;">Addresses communication gaps in digital fraud alerts and outlines visual scam-prevention training models.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="workshops">
+  <h2>Workshops & Institutional Training</h2>
+  <p class="sub">Tap "View Syllabus & Fee" on any card to expand full details.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="tag">Campus Workshop • 2–3 Hours</div>
+      <h3>Human Firewall Student Workshop</h3>
+      <p style="color:#34d399;font-weight:700;margin-top:4px;">₹4,999 / Batch (Up to 150 Students)</p>
+      <details>
+        <summary>View Syllabus & Fee</summary>
+        <p style="font-size:0.87rem;color:#d1d5db;margin-top:8px;">Live phishing & Digital Arrest simulation, manipulation psychology, 1930 reporting workflow, and participant e-certificates.</p>
+      </details>
+    </div>
+    <div class="card">
+      <div class="tag">Faculty & NGO Training • Half Day</div>
+      <h3>Digital Hygiene & Cyberbullying Response</h3>
+      <p style="color:#34d399;font-weight:700;margin-top:4px;">₹7,999 / Batch (30–80 Staff)</p>
+      <details>
+        <summary>View Syllabus & Fee</summary>
+        <p style="font-size:0.87rem;color:#d1d5db;margin-top:8px;">Institutional data safety, spotting student online distress, and safe escalation protocols.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="counselling">
+  <h2>Counselling & Guidance Services</h2>
+  <p class="sub">Confidential 1-on-1 sessions available in Spoken Languages and <strong>Indian Sign Language (ISL)</strong>.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="tag">Career & Academic • ₹399–₹499</div>
+      <h3>Career & Student Guidance</h3>
+      <p style="color:#9ca3af;font-size:0.9rem;margin-top:6px;">Stream selection, higher studies clarity, skill roadmap, and exam stress support.</p>
+    </div>
+    <div class="card">
+      <div class="tag">Family & Well-being • ₹499–₹699</div>
+      <h3>Family & Cyber Stress Counselling</h3>
+      <p style="color:#9ca3af;font-size:0.9rem;margin-top:6px;">Family communication, digital screen conflicts, and emotional recovery after online fraud or harassment.</p>
+    </div>
+    <div class="card" style="border-color:#fbbf2466;">
+      <div class="tag isl">Inclusive Support • ISL</div>
+      <h3>Indian Sign Language (ISL) Counselling</h3>
+      <p style="color:#9ca3af;font-size:0.9rem;margin-top:6px;">Accessible 1-on-1 career, family, and digital safety guidance in Indian Sign Language (ISL).</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Book a Session / Workshop (with Informed Consent)</h2>
+  <p class="sub">Details bhar kar Submit karein — aapka message seedha <strong>Nakyneha@gmail.com</strong> par jayega.</p>
+  <div class="box">
+    <form action="https://formsubmit.co" method="POST">
+      <input type="hidden" name="_subject" value="New Website Inquiry - The Human Firewall Initiative" />
+      <input type="hidden" name="_captcha" value="false" />
+
+      <input type="text" name="Full_Name" placeholder="Your Full Name / Institution Name" required />
+      <input type="email" name="Email" placeholder="Your Email Address" required />
+      <input type="tel" name="WhatsApp_Number" placeholder="Your WhatsApp / Contact Number" required />
+
+      <select name="Service_Requested" required>
+        <option value="">-- Select Service --</option>
+        <option value="Career & Academic Counselling">Career & Academic Counselling</option>
+        <option value="Family & Interpersonal Counselling">Family & Interpersonal Counselling</option>
+        <option value="Cyber Fraud / Online Stress Support">Cyber Fraud / Online Stress Support</option>
+        <option value="Indian Sign Language (ISL) Counselling">Indian Sign Language (ISL) Counselling</option>
+        <option value="College / Institutional Workshop">College / Institutional Workshop</option>
+        <option value="Research Collaboration / Paper Inquiry">Research Collaboration / Paper Inquiry</option>
+      </select>
+
+      <select name="Preferred_Mode">
+        <option value="Video Call (Online / ISL)">Preferred Mode: Video Call (Online / ISL)</option>
+        <option value="Chat / Text Guidance">Preferred Mode: Chat / Text Guidance</option>
+        <option value="In-Person (Durg-Bhilai)">Preferred Mode: In-Person (Durg–Bhilai)</option>
+      </select>
+
+      <textarea name="Message" rows="4" placeholder="Apni situation, preferred time, ya workshop details yahan likhein..." required></textarea>
+
+      <div class="consent-box">
+        <label>
+          <input type="checkbox" name="Informed_Consent" value="Agreed" required />
+          <span>
